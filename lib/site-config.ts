@@ -6,6 +6,15 @@ import {
   RefreshCw,
   Layers,
   Car,
+  Wand,
+  Paintbrush,
+  Gem,
+  Shield,
+  SprayCan,
+  Lightbulb,
+  Droplets,
+  Hammer,
+  Palette,
 } from 'lucide-react'
 
 export const company = {
@@ -57,11 +66,18 @@ export const instagram: SocialLink = {
 // Все соцсети для футера (мессенджеры + Instagram).
 export const footerSocials: SocialLink[] = [...socials, instagram]
 
+export type ServicePriceOption = {
+  label: string
+  price: string
+}
+
 export type Service = {
   icon: LucideIcon
   title: string
   description: string
   price: string
+  // Варианты внутри одной услуги (например, воск / жидкое стекло / керамика).
+  options?: ServicePriceOption[]
 }
 
 export const services: Service[] = [
@@ -106,6 +122,74 @@ export const services: Service[] = [
     description:
       'Полная или частичная оклейка виниловой и защитной плёнкой. Меняем цвет и защищаем ЛКП от повреждений.',
     price: 'от 400 BYN',
+  },
+  {
+    icon: Palette,
+    title: 'Цветная плёнка',
+    description:
+      'Изменение внешнего вида автомобиля без окрашивания кузова — полностью или частично. От спокойного премиального оттенка до максимально яркого решения.',
+    price: 'индивидуально',
+  },
+  {
+    icon: Wand,
+    title: 'Полировка кузова',
+    description:
+      'Восстановление блеска и визуального состояния лакокрасочного покрытия. Убираем потёртости, паутинку и следы неправильной мойки.',
+    price: 'от 350 BYN',
+  },
+  {
+    icon: Paintbrush,
+    title: 'Коррекция ЛКП',
+    description:
+      'Работа с дефектами поверхности и подготовка кузова перед защитой. Стоимость зависит от состояния покрытия и объёма работ.',
+    price: 'индивидуально',
+  },
+  {
+    icon: Gem,
+    title: 'Защитное покрытие',
+    description:
+      'Подберём защиту кузова под желаемый эффект и срок эксплуатации — от бюджетного воска до керамики с гидрофобным эффектом.',
+    price: 'от 100 BYN',
+    options: [
+      { label: 'Воск', price: '100 BYN' },
+      { label: 'Жидкое стекло', price: '250 BYN' },
+      { label: 'Керамика', price: '450 BYN' },
+    ],
+  },
+  {
+    icon: Shield,
+    title: 'Антигравийная плёнка',
+    description:
+      'Защита лакокрасочного покрытия от сколов, пескоструя и дорожных повреждений. Цена зависит от площади оклейки.',
+    price: 'индивидуально',
+  },
+  {
+    icon: SprayCan,
+    title: 'Химчистка салона',
+    description:
+      'Глубокая очистка и восстановление аккуратного вида интерьера: текстиль, кожа, пластик и потолок.',
+    price: 'от 200 BYN',
+  },
+  {
+    icon: Lightbulb,
+    title: 'Полировка фар',
+    description:
+      'Полировка и реставрация поверхности фар. Возвращаем оптике прозрачность и яркость света.',
+    price: 'от 50 BYN',
+  },
+  {
+    icon: Droplets,
+    title: 'Антидождь',
+    description:
+      'Защитное покрытие для стёкол с гидрофобным эффектом — вода скатывается, обзор в дождь заметно лучше.',
+    price: '150 BYN',
+  },
+  {
+    icon: Hammer,
+    title: 'Удаление вмятин',
+    description:
+      'Беспокрасочное удаление вмятин без шпатлёвки и перекраски. Стоимость — после осмотра автомобиля.',
+    price: 'индивидуально',
   },
 ]
 

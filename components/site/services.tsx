@@ -17,11 +17,12 @@ export function Services() {
             Услуги
           </p>
           <h2 className="text-balance font-display text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-            Полный спектр работ с плёнкой
+            Тонировка, защита и детейлинг
           </h2>
           <p className="mt-4 text-pretty text-lg leading-relaxed text-muted-foreground">
             Подбираем оптимальное решение под ваш автомобиль, бюджет и требования
-            законодательства Республики Беларусь.
+            законодательства Республики Беларусь. Цены указаны за работу с
+            материалами, точная стоимость — после осмотра авто.
           </p>
         </Reveal>
 
@@ -44,6 +45,21 @@ export function Services() {
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
                     {service.description}
                   </p>
+                  {service.options && (
+                    <ul className="mt-5 space-y-2 rounded-xl bg-muted/50 p-4">
+                      {service.options.map((option) => (
+                        <li
+                          key={option.label}
+                          className="flex items-baseline justify-between gap-3 text-sm"
+                        >
+                          <span className="text-muted-foreground">{option.label}</span>
+                          <span className="font-semibold tabular-nums">
+                            {option.price}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   <div className="mt-6 flex items-center justify-between border-t border-border pt-5">
                     <span className="font-display text-lg font-bold text-primary">
                       {service.price}

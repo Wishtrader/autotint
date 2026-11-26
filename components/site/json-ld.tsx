@@ -55,28 +55,36 @@ export function JsonLd() {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: 'Услуги AutoTint',
-    itemListElement: services.map((s, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      item: {
-        '@type': 'Service',
-        name: s.title,
-        description: s.description,
-        provider: {
-          '@type': 'AutoRepair',
-          name: company.name,
+    itemListElement: services.map((s, i) => {
+      const price = s.price.replace(/[^0-9]/g, '')
+      return {
+        '@type': 'ListItem',
+        position: i + 1,
+        item: {
+          '@type': 'Service',
+          name: s.title,
+          description: s.description,
+          provider: {
+            '@type': 'AutoRepair',
+            name: company.name,
+          },
+          areaServed: {
+            '@type': 'City',
+            name: 'Гомель',
+          },
+          // У услуг с индивидуальной ценой числового значения нет — offers не выводим.
+          ...(price
+            ? {
+                offers: {
+                  '@type': 'Offer',
+                  price,
+                  priceCurrency: 'BYN',
+                },
+              }
+            : {}),
         },
-        areaServed: {
-          '@type': 'City',
-          name: 'Гомель',
-        },
-        offers: {
-          '@type': 'Offer',
-          price: s.price.replace(/[^0-9]/g, ''),
-          priceCurrency: 'BYN',
-        },
-      },
-    })),
+      }
+    }),
   }
 
   const faq = {
@@ -88,7 +96,7 @@ export function JsonLd() {
         name: 'Сколько стоит тонировка авто в Гомеле?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'От 60 BYN за тонировку фар до 400 BYN за оклейку кузова. Тонировка задних стёкол — от 250 BYN.',
+          text: 'От 50 BYN за полировку фар до 450 BYN за керамическое покрытие кузова. Тонировка задних стёкол — от 250 BYN, химчистка салона — от 200 BYN. Коррекция ЛКП, антигравийная и цветная плёнка, удаление вмятин рассчитываются индивидуально.',
         },
       },
       {
