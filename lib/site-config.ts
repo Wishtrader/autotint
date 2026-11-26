@@ -32,17 +32,17 @@ export type SocialLink = {
 export const socials: SocialLink[] = [
   {
     label: 'Telegram',
-    href: 'https://t.me/@id8413775227',
+    href: 'https://t.me/autotint_booking_bot',
     color: '#229ED9',
   },
   {
     label: 'Viber',
-    href: 'viber://chat?number=%2B375256533333',
+    href: 'viber://chat?number=%2B375293424236',
     color: '#7360F2',
   },
   {
     label: 'WhatsApp',
-    href: 'https://wa.me/375256533333',
+    href: 'https://wa.me/375293424236',
     color: '#25D366',
   },
 ]
@@ -50,7 +50,7 @@ export const socials: SocialLink[] = [
 // Instagram выведен отдельно — это не мессенджер, показываем его в футере.
 export const instagram: SocialLink = {
   label: 'Instagram',
-  href: 'https://instagram.com/',
+  href: 'https://www.instagram.com/batysany',
   color: '#E4405F',
 }
 
