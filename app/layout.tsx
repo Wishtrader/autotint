@@ -4,6 +4,7 @@ import { Inter, Space_Grotesk } from 'next/font/google'
 import { BookingProvider } from '@/components/site/booking-context'
 import { TWAProvider } from '@/components/site/twa-context'
 import { Analytics } from '@/components/site/analytics'
+import { ConversionTracking } from '@/components/site/conversion-tracking'
 import { SITE_URL } from '@/lib/site'
 import './globals.css'
 
@@ -127,6 +128,7 @@ export default function RootLayout({
           <TWAProvider>{children}</TWAProvider>
         </BookingProvider>
         <Analytics />
+        <ConversionTracking />
         {process.env.NODE_ENV === 'production' && <VercelAnalytics />}
         <script
           src="https://grillme.space/widget/chatbot-widget.js"

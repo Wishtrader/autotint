@@ -7,6 +7,7 @@ import { Clock, User, Car, Phone, MessageSquare, X, Check, Layers } from 'lucide
 import { useBooking } from './booking-context'
 import { useTWA } from './twa-context'
 import { services } from '@/lib/site-config'
+import { trackEvent } from '@/lib/analytics'
 import { cn } from '@/lib/utils'
 
 interface TimeSlot {
@@ -242,6 +243,10 @@ export function BookingWidget() {
         return
       }
 
+      trackEvent('booking_submitted', {
+        service: formData.service,
+        source: isTWA ? 'twa' : 'web',
+      })
       setFormSubmitted(true)
     } catch {
       setSubmitError('Ошибка сети. Попробуйте ещё раз.')
