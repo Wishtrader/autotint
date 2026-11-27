@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { bookingConfirmed, bookingCancelled } from '@/lib/telegram/messages'
 import { SITE_URL } from '@/lib/site'
+import { company } from '@/lib/company'
 
 interface Booking {
   id: string
@@ -60,8 +61,8 @@ async function sendUserConfirmation(telegramUserId: number, booking: Booking) {
 📅 <b>Дата:</b> ${date}
 ⏰ <b>Время:</b> ${time}
 
-📍 <b>Адрес:</b> г. Гомель, ул. Широкая 4Б, блок 7, к.56
-📞 <b>Телефон:</b> +375 29 342 42 36
+📍 <b>Адрес:</b> ${company.fullAddress}
+📞 <b>Телефон:</b> ${company.phone}
 
 Ждём вас!
   `.trim()

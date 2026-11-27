@@ -17,19 +17,7 @@ import {
   Palette,
 } from 'lucide-react'
 
-export const company = {
-  name: 'AutoTint',
-  tagline: 'Премиальная тонировка автомобилей',
-  logo: '/images/logo.png',
-  city: 'Гомель',
-  address: 'ул. Широкая 4Б',
-  fullAddress: 'г. Гомель, ул. Широкая 4Б, блок 7, к.56',
-  phone: '+375 29 342 42 36',
-  phoneHref: 'tel:+375293424236',
-  email: 'info@autotint.by',
-  hours: 'Пн–Сб: 9:00 – 20:00',
-  hoursShort: 'Ежедневно 9:00 – 20:00',
-} as const
+export { company } from './company'
 
 export type SocialLink = {
   label: string
@@ -59,7 +47,7 @@ export const socials: SocialLink[] = [
 // Instagram выведен отдельно — это не мессенджер, показываем его в футере.
 export const instagram: SocialLink = {
   label: 'Instagram',
-  href: 'https://www.instagram.com/batysany',
+  href: 'https://www.instagram.com/autotint.autos',
   color: '#E4405F',
 }
 

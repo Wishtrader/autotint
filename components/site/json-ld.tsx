@@ -17,14 +17,14 @@ export function JsonLd() {
     email: company.email,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'ул. Широкая 4Б',
+      streetAddress: company.address,
       addressLocality: 'Гомель',
       addressCountry: 'BY',
     },
     geo: {
       '@type': 'GeoCoordinates',
-      latitude: 52.4345,
-      longitude: 30.9754,
+      latitude: 52.4379984,
+      longitude: 30.9942254,
     },
     openingHoursSpecification: {
       '@type': 'OpeningHoursSpecification',
@@ -136,7 +136,7 @@ export function JsonLd() {
         name: 'Где находится AutoTint?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'г. Гомель, ул. Широкая 4Б, блок 7, к.56. Работаем Пн–Сб 9:00–20:00.',
+          text: `${company.fullAddress}. Работаем Пн–Сб 9:00–20:00, воскресенье — по записи.`,
         },
       },
     ],

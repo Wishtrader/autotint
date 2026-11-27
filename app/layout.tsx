@@ -6,6 +6,7 @@ import { TWAProvider } from '@/components/site/twa-context'
 import { Analytics } from '@/components/site/analytics'
 import { ConversionTracking } from '@/components/site/conversion-tracking'
 import { SITE_URL } from '@/lib/site'
+import { company } from '@/lib/company'
 import './globals.css'
 
 const inter = Inter({
@@ -26,8 +27,7 @@ export const metadata: Metadata = {
     default: 'AutoTint — Премиальная тонировка автомобилей в Гомеле',
     template: '%s | AutoTint',
   },
-  description:
-    'Профессиональная тонировка автомобилей премиум-класса в Гомеле. Атермальная плёнка, съёмная тонировка, бронирование стёкол, оклейка кузова. Гарантия качества. ул. Широкая 4Б.',
+  description: `Профессиональная тонировка автомобилей премиум-класса в Гомеле. Атермальная плёнка, съёмная тонировка, бронирование стёкол, оклейка кузова. Гарантия качества. ${company.fullAddress}.`,
   keywords: [
     'тонировка авто',
     'тонировка автомобилей Гомель',

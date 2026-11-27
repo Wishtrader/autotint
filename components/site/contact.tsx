@@ -10,7 +10,7 @@ import { Reveal } from './reveal'
 import { cn } from '@/lib/utils'
 
 const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(
-  'Гомель, улица Широкая 13',
+  company.fullAddress,
 )}&z=16&hl=ru&output=embed`
 
 function formatPhone(value: string): string {
@@ -283,7 +283,7 @@ export function Contact() {
                 </h3>
                 <ul className="mt-5 space-y-4">
                   <InfoRow icon={MapPin} title={company.fullAddress}>
-                    Заезд со стороны ул. Широкая
+                    Заезд со стороны ул. Полесская
                   </InfoRow>
                   <li>
                     <a href={company.phoneHref} className="group flex items-start gap-3">
@@ -355,7 +355,7 @@ export function Contact() {
       {/* Full-width map */}
       <div className="relative mt-16 w-full border-y border-border">
         <iframe
-          title="Карта — г. Гомель, ул. Широкая 13"
+          title={`Карта — ${company.fullAddress}`}
           src={mapSrc}
           className="h-[380px] w-full grayscale-[0.3] sm:h-[460px]"
           loading="lazy"
