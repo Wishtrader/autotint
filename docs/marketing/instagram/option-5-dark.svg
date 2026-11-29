@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="78%">
+      <stop offset="0%" stop-color="#1A1F25"/>
+      <stop offset="55%" stop-color="#0F1216"/>
+      <stop offset="100%" stop-color="#090B0E"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F0943B" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#F0943B" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#F0943B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="body" x1="200" y1="400" x2="820" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E242B"/>
+      <stop offset="100%" stop-color="#0C0F13"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="380" y1="410" x2="690" y2="465" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFC98A"/>
+      <stop offset="40%" stop-color="#F0943B"/>
+      <stop offset="100%" stop-color="#7A3D0E"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1080" height="1080" fill="url(#bg)"/>
+  <ellipse cx="540" cy="555" rx="420" ry="170" fill="url(#glow)"/>
+
+  <g>
+    <path fill="url(#body)" stroke="#F3F0E9" stroke-width="6" fill-rule="evenodd"
+      d="M195 520
+         C193 495 205 480 226 477
+         L330 468
+         C358 432 398 410 448 401
+         L560 393
+         C618 389 666 407 700 440
+         L778 450
+         C800 454 812 468 813 490
+         L813 520
+         Z
+         M350 520 m-60 0 a60 60 0 1 0 120 0 a60 60 0 1 0 -120 0
+         M700 520 m-60 0 a60 60 0 1 0 120 0 a60 60 0 1 0 -120 0"/>
+
+    <path d="M372 462 L440 412 L552 404 L552 462 Z" fill="url(#glass)" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="3"/>
+    <path d="M570 404 L636 410 L686 450 L570 462 Z" fill="url(#glass)" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="3"/>
+    <path d="M382 450 L445 416 L545 408 L545 418 L440 426 L378 458 Z" fill="url(#shine)" opacity="0.45"/>
+
+    <path d="M208 494 L252 488 L256 504 L212 509 Z" fill="#F0943B" opacity="0.9"/>
+    <path d="M792 480 L806 482 L808 502 L794 500 Z" fill="#F0943B" opacity="0.75"/>
+
+    <path d="M560 465 L560 515" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="3"/>
+
+    <g>
+      <circle cx="350" cy="520" r="60" fill="#08090B" stroke="#22262C" stroke-width="4"/>
+      <circle cx="350" cy="520" r="34" fill="#F3F0E9"/>
+      <circle cx="350" cy="520" r="25" fill="#14171B"/>
+      <circle cx="350" cy="520" r="8" fill="#F3F0E9"/>
+      <circle cx="350" cy="520" r="29" fill="none" stroke="#F0943B" stroke-width="3" opacity="0.6"/>
+    </g>
+    <g>
+      <circle cx="700" cy="520" r="60" fill="#08090B" stroke="#22262C" stroke-width="4"/>
+      <circle cx="700" cy="520" r="34" fill="#F3F0E9"/>
+      <circle cx="700" cy="520" r="25" fill="#14171B"/>
+      <circle cx="700" cy="520" r="8" fill="#F3F0E9"/>
+      <circle cx="700" cy="520" r="29" fill="none" stroke="#F0943B" stroke-width="3" opacity="0.6"/>
+    </g>
+  </g>
+
+  <text x="540" y="775" text-anchor="middle" font-family="Avenir Next, Avenir, Helvetica Neue, sans-serif" font-weight="900" font-size="150" letter-spacing="-4">
+    <tspan fill="#F7F5F0">Auto</tspan><tspan fill="#F0943B">Tint</tspan>
+  </text>
+  <rect x="475" y="806" width="130" height="6" rx="3" fill="#F0943B"/>
+</svg>

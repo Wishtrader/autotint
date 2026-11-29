@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="36%" r="78%">
+      <stop offset="0%" stop-color="#191E24"/>
+      <stop offset="55%" stop-color="#0F1216"/>
+      <stop offset="100%" stop-color="#090B0E"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F0943B" stop-opacity="0.14"/>
+      <stop offset="60%" stop-color="#F0943B" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#F0943B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="amber" x1="330" y1="270" x2="750" y2="810" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFC684"/>
+      <stop offset="38%" stop-color="#F6A04A"/>
+      <stop offset="72%" stop-color="#E0832B"/>
+      <stop offset="100%" stop-color="#B85C16"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="380" y1="300" x2="720" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="mark">
+      <path d="M540 268 L756 812 H652 L540 552 L428 812 H324 Z"/>
+      <rect x="444" y="646" width="192" height="64" rx="8"/>
+    </clipPath>
+  </defs>
+  <rect width="1080" height="1080" fill="url(#bg)"/>
+  <circle cx="540" cy="540" r="420" fill="url(#glow)"/>
+  <path d="M540 268 L756 812 H652 L540 552 L428 812 H324 Z" fill="url(#amber)"/>
+  <rect x="444" y="646" width="192" height="64" rx="8" fill="url(#amber)"/>
+  <g clip-path="url(#mark)">
+    <path d="M330 280 L780 700 L780 820 L300 380 Z" fill="url(#gloss)" opacity="0.55"/>
+  </g>
+  <path d="M540 268 L756 812" stroke="#FFDDB6" stroke-opacity="0.55" stroke-width="5"/>
+</svg>

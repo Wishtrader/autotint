@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="36%" r="78%">
+      <stop offset="0%" stop-color="#191E24"/>
+      <stop offset="55%" stop-color="#0F1216"/>
+      <stop offset="100%" stop-color="#090B0E"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F0943B" stop-opacity="0.12"/>
+      <stop offset="60%" stop-color="#F0943B" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#F0943B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="240" y1="240" x2="840" y2="840" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1D232A"/>
+      <stop offset="55%" stop-color="#12161B"/>
+      <stop offset="100%" stop-color="#0C0F13"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="610" y1="240" x2="840" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFCB8C"/>
+      <stop offset="45%" stop-color="#F6A04A"/>
+      <stop offset="100%" stop-color="#BE6319"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1080" fill="url(#bg)"/>
+  <circle cx="540" cy="540" r="420" fill="url(#glow)"/>
+  <rect x="240" y="240" width="600" height="600" rx="86" fill="url(#glass)" stroke="#343B44" stroke-width="6"/>
+  <path d="M262 700 L700 262 L774 262 L336 700 Z" fill="#FFFFFF" opacity="0.04"/>
+  <path d="M840 240 L840 500 Q744 424 610 240 Z" fill="#000000" opacity="0.35" transform="translate(0,14)"/>
+  <path d="M840 240 L840 500 Q744 424 610 240 Z" fill="url(#amber)"/>
+  <path d="M610 240 Q744 424 840 500" fill="none" stroke="#FFDDB6" stroke-width="7" stroke-opacity="0.8"/>
+</svg>
