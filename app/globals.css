@@ -85,7 +85,7 @@
   }
 }
 
-@layer utilities {
+@layer components {
   .input {
     width: 100%;
     border-radius: var(--radius);
@@ -104,6 +104,9 @@
     border-color: rgb(var(--primary));
     box-shadow: 0 0 0 3px rgb(var(--primary) / 0.25);
   }
+}
+
+@layer utilities {
   .text-gradient {
     background: linear-gradient(180deg, rgb(var(--foreground)) 0%, rgb(var(--foreground) / 0.55) 100%);
     -webkit-background-clip: text;

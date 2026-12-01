@@ -85,7 +85,7 @@ export default function AdminLayout({
       <head>
         <meta name="robots" content="noindex, nofollow" />
       </head>
-      <div className="min-h-screen bg-background print:min-h-0 print:bg-white">
+      <div className="min-h-screen bg-background overflow-x-hidden print:min-h-0 print:bg-white print:overflow-visible">
         {/* Mobile top bar */}
         <div className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between border-b border-border bg-card/80 backdrop-blur-xl px-4 py-3 lg:hidden print:hidden">
           <Link href="/admin" className="font-display text-lg font-bold text-primary">
@@ -156,7 +156,7 @@ export default function AdminLayout({
         </aside>
 
         {/* Main content */}
-        <main className="pt-16 pb-6 px-4 lg:ml-64 lg:pt-8 lg:px-8 print:ml-0 print:p-0">
+        <main className="min-w-0 pt-16 pb-6 px-4 lg:ml-64 lg:pt-8 lg:px-8 print:ml-0 print:p-0">
           {children}
         </main>
       </div>

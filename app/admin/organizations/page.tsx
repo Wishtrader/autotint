@@ -719,7 +719,7 @@ export default function OrganizationsParserPage() {
       <div className="rounded-xl border border-border bg-card p-4 sm:p-5 space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
           {/* Location combobox */}
-          <div ref={locationBoxRef} className="relative md:col-span-2 xl:col-span-1">
+          <div ref={locationBoxRef} className="relative min-w-0 md:col-span-2 xl:col-span-1">
             <label className="block text-xs font-medium text-muted-foreground mb-1.5">
               Город, район или область РБ
             </label>
@@ -778,7 +778,7 @@ export default function OrganizationsParserPage() {
           </div>
 
           {/* Category preset */}
-          <div>
+          <div className="min-w-0">
             <label className="block text-xs font-medium text-muted-foreground mb-1.5">
               Сфера деятельности
             </label>
@@ -796,7 +796,7 @@ export default function OrganizationsParserPage() {
           </div>
 
           {/* Custom keyword */}
-          <div>
+          <div className="min-w-0">
             <label className="block text-xs font-medium text-muted-foreground mb-1.5">
               Ключевое слово (необязательно)
             </label>
@@ -810,16 +810,16 @@ export default function OrganizationsParserPage() {
           </div>
 
           {/* Limit & Run */}
-          <div className="flex flex-col justify-between">
+          <div className="min-w-0 flex flex-col justify-between">
             <label className="block text-xs font-medium text-muted-foreground mb-1.5">
               Макс. организаций за запуск
             </label>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 min-w-0">
               <select
                 value={limit}
                 onChange={(e) => setLimit(Number(e.target.value))}
                 disabled={parsing}
-                className="input py-2.5 text-sm w-24 shrink-0"
+                className="input py-2.5 px-3 text-sm w-24 shrink-0"
               >
                 <option value={15}>15</option>
                 <option value={30}>30</option>
@@ -831,18 +831,18 @@ export default function OrganizationsParserPage() {
                 <button
                   type="button"
                   onClick={handleStopParse}
-                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-red-500/90 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-red-500"
+                  className="min-w-0 flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-red-500/90 px-4 py-2.5 text-sm font-semibold text-white whitespace-nowrap transition-colors hover:bg-red-500"
                 >
-                  <Square className="size-3.5 fill-current" />
+                  <Square className="size-3.5 fill-current shrink-0" />
                   Стоп
                 </button>
               ) : (
                 <button
                   type="button"
                   onClick={handleStartParse}
-                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+                  className="min-w-0 flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground whitespace-nowrap transition-colors hover:bg-primary/90"
                 >
-                  <Play className="size-3.5 fill-current" />
+                  <Play className="size-3.5 fill-current shrink-0" />
                   Спарсить
                 </button>
               )}
@@ -1264,69 +1264,171 @@ export default function OrganizationsParserPage() {
 
             {/* Mobile cards */}
             <div className="lg:hidden divide-y divide-border">
-              {filtered.map((org) => (
-                <div key={org.localKey} className="p-4 space-y-2">
-                  <div className="flex items-start justify-between gap-3">
-                    <label className="flex items-start gap-2.5 min-w-0">
-                      <input
-                        type="checkbox"
-                        checked={org.selected_for_kp}
-                        onChange={() => handleToggleSelect(org)}
-                        className="mt-1 rounded border-border accent-primary"
-                      />
-                      <span className="font-medium text-sm leading-snug">{org.name}</span>
-                    </label>
-                    <button
-                      type="button"
-                      onClick={() => handleDeleteRow(org)}
-                      className="text-muted-foreground hover:text-red-400 shrink-0 p-1"
-                    >
-                      <Trash2 className="size-4" />
-                    </button>
-                  </div>
+              {filtered.map((org) => {
+                const isEditing = editingKey === org.localKey
+                return (
+                  <div key={org.localKey} className="p-4 space-y-2.5 min-w-0">
+                    <div className="flex items-start justify-between gap-2">
+                      <label className="flex items-start gap-2.5 min-w-0 flex-1">
+                        <input
+                          type="checkbox"
+                          checked={org.selected_for_kp}
+                          onChange={() => handleToggleSelect(org)}
+                          className="mt-1 rounded border-border accent-primary shrink-0"
+                        />
+                        <span className="font-medium text-sm leading-snug break-words min-w-0">
+                          {org.name}
+                        </span>
+                      </label>
+                      <div className="flex items-center gap-0.5 shrink-0">
+                        {isEditing ? (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => saveEditing(org)}
+                              title="Сохранить"
+                              className="p-1.5 text-green-400 hover:bg-green-500/10 rounded-lg"
+                            >
+                              <Check className="size-4" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setEditingKey(null)}
+                              title="Отмена"
+                              className="p-1.5 text-muted-foreground hover:bg-white/10 rounded-lg"
+                            >
+                              <X className="size-4" />
+                            </button>
+                          </>
+                        ) : (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => startEditing(org)}
+                              title="Редактировать"
+                              className="p-1.5 text-muted-foreground hover:text-foreground rounded-lg"
+                            >
+                              <Pencil className="size-4" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteRow(org)}
+                              title="Удалить"
+                              className="p-1.5 text-muted-foreground hover:text-red-400 rounded-lg"
+                            >
+                              <Trash2 className="size-4" />
+                            </button>
+                          </>
+                        )}
+                      </div>
+                    </div>
 
-                  <div className="pl-6 space-y-1 text-xs">
-                    {org.email ? (
-                      <p className="text-green-400 font-medium break-all">{org.email}</p>
-                    ) : (
-                      <p className="text-muted-foreground">Email не найден</p>
-                    )}
+                    <div className="pl-6 space-y-1.5 text-xs min-w-0">
+                      {isEditing ? (
+                        <div className="space-y-2">
+                          <input
+                            type="email"
+                            value={editDraft.email}
+                            onChange={(e) =>
+                              setEditDraft((d) => ({ ...d, email: e.target.value }))
+                            }
+                            placeholder="email@company.by"
+                            className="input py-1.5 px-2.5 text-xs"
+                          />
+                          <input
+                            type="text"
+                            value={editDraft.representative_surname}
+                            onChange={(e) =>
+                              setEditDraft((d) => ({
+                                ...d,
+                                representative_surname: e.target.value,
+                              }))
+                            }
+                            placeholder="Фамилия представителя"
+                            className="input py-1.5 px-2.5 text-xs"
+                          />
+                          <input
+                            type="text"
+                            value={editDraft.representative_name}
+                            onChange={(e) =>
+                              setEditDraft((d) => ({
+                                ...d,
+                                representative_name: e.target.value,
+                              }))
+                            }
+                            placeholder="Полное ФИО (необяз.)"
+                            className="input py-1.5 px-2.5 text-xs"
+                          />
+                        </div>
+                      ) : (
+                        <>
+                          {org.email ? (
+                            <div className="flex items-center gap-1.5 min-w-0">
+                              <a
+                                href={`mailto:${org.email}`}
+                                className="text-green-400 font-medium break-all"
+                              >
+                                {org.email}
+                              </a>
+                              <button
+                                type="button"
+                                onClick={() => copyText(org.email!, org.localKey)}
+                                title="Копировать email"
+                                className="text-muted-foreground hover:text-foreground shrink-0"
+                              >
+                                {copiedKey === org.localKey ? (
+                                  <Check className="size-3.5 text-green-400" />
+                                ) : (
+                                  <Copy className="size-3.5" />
+                                )}
+                              </button>
+                            </div>
+                          ) : (
+                            <p className="text-muted-foreground">Email не найден</p>
+                          )}
 
-                    {(org.representative_surname || org.representative_name) && (
-                      <p className="text-blue-400">
-                        Представитель: {org.representative_name || org.representative_surname}
-                      </p>
-                    )}
+                          {(org.representative_surname || org.representative_name) && (
+                            <p className="text-blue-400 break-words">
+                              Представитель: {org.representative_name || org.representative_surname}
+                            </p>
+                          )}
+                        </>
+                      )}
 
-                    {(org.city || org.address) && (
-                      <p className="text-muted-foreground">
-                        {org.address || org.city}
-                      </p>
-                    )}
+                      {(org.city || org.address) && (
+                        <p className="text-muted-foreground break-words">
+                          {org.address || org.city}
+                        </p>
+                      )}
 
-                    <div className="flex flex-wrap items-center gap-3 pt-1">
-                      {org.website && (
+                      {org.phone && (
+                        <p className="text-muted-foreground font-mono">{org.phone}</p>
+                      )}
+
+                      <div className="flex flex-wrap items-center gap-3 pt-1">
+                        {org.website && (
+                          <a
+                            href={org.website}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-primary hover:underline"
+                          >
+                            Сайт
+                          </a>
+                        )}
                         <a
-                          href={org.website}
+                          href={org.source_url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-primary hover:underline"
+                          className="text-muted-foreground hover:text-foreground"
                         >
-                          Сайт
+                          Источник
                         </a>
-                      )}
-                      <a
-                        href={org.source_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-muted-foreground hover:text-foreground"
-                      >
-                        Источник
-                      </a>
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                )
+              })}
             </div>
           </>
         )}
