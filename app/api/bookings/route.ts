@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 
 export async function POST(request: NextRequest) {
@@ -153,22 +154,54 @@ export async function PATCH(request: NextRequest) {
 
 export async function DELETE(request: NextRequest) {
   try {
-    const { searchParams } = new URL(request.url)
-    const id = searchParams.get('id')
+    const authClient = await createClient()
+    const {
+      data: { user },
+      error: authError,
+    } = await authClient.auth.getUser()
 
-    if (!id) {
-      return NextResponse.json({ error: 'Missing booking id' }, { status: 400 })
+    if (authError || !user) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
+    const { searchParams } = new URL(request.url)
+    const queryId = searchParams.get('id')
+    const body = await request.json().catch(() => null)
+
+    const singleId = queryId || (typeof body?.id === 'string' ? body.id : null)
+    const ids: string[] | null = Array.isArray(body?.ids)
+      ? body.ids.filter((v: unknown): v is string => typeof v === 'string' && v.length > 0)
+      : null
+    const scope = typeof body?.scope === 'string' ? body.scope : null
+
     const supabase = createAdminClient()
-    const { error } = await supabase.from('bookings').delete().eq('id', id)
+    let query = supabase.from('bookings').delete()
+
+    if (singleId) {
+      query = query.eq('id', singleId)
+    } else if (ids && ids.length > 0) {
+      query = query.in('id', ids)
+    } else if (scope === 'cancelled' || scope === 'completed') {
+      query = query.eq('status', scope)
+    } else if (scope === 'all') {
+      query = query.not('id', 'is', null)
+    } else {
+      return NextResponse.json(
+        { error: 'Не указаны параметры удаления' },
+        { status: 400 }
+      )
+    }
+
+    const { data, error } = await query.select('id')
 
     if (error) {
+      console.error('[BOOKING][DELETE] Error:', error)
       return NextResponse.json({ error: 'Delete failed' }, { status: 500 })
     }
 
-    return NextResponse.json({ success: true })
-  } catch {
+    return NextResponse.json({ success: true, deleted: data?.length ?? 0 })
+  } catch (e) {
+    console.error('[BOOKING][DELETE] Unexpected error:', e)
     return NextResponse.json({ error: 'Internal error' }, { status: 500 })
   }
 }

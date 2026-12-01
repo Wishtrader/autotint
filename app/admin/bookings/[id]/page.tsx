@@ -1,8 +1,8 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { useParams } from 'next/navigation'
-import { ArrowLeft, Phone, Car, CalendarDays, Clock, User, MessageSquare, CheckCircle2, XCircle, Loader2 } from 'lucide-react'
+import { useParams, useRouter } from 'next/navigation'
+import { ArrowLeft, Phone, Car, CalendarDays, Clock, User, MessageSquare, CheckCircle2, XCircle, Loader2, Trash2 } from 'lucide-react'
 import Link from 'next/link'
 import { cn, formatBookingDate } from '@/lib/utils'
 
@@ -38,9 +38,11 @@ const statusColors: Record<string, string> = {
 
 export default function BookingDetailPage() {
   const params = useParams()
+  const router = useRouter()
   const [booking, setBooking] = useState<Booking | null>(null)
   const [loading, setLoading] = useState(true)
   const [updating, setUpdating] = useState(false)
+  const [confirmingDelete, setConfirmingDelete] = useState(false)
   const [adminNote, setAdminNote] = useState('')
 
   useEffect(() => {
@@ -91,6 +93,21 @@ export default function BookingDetailPage() {
     setUpdating(false)
   }
 
+  const handleDelete = async () => {
+    if (!booking) return
+    setUpdating(true)
+    const res = await fetch(`/api/bookings?id=${encodeURIComponent(booking.id)}`, {
+      method: 'DELETE',
+    })
+    if (res.ok) {
+      router.push('/admin/bookings')
+      router.refresh()
+      return
+    }
+    setUpdating(false)
+    setConfirmingDelete(false)
+  }
+
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
@@ -112,19 +129,53 @@ export default function BookingDetailPage() {
 
   return (
     <div className="max-w-2xl">
-      <div className="flex items-center gap-3 mb-5 sm:mb-8">
-        <Link
-          href="/admin/bookings"
-          className="rounded-xl border border-border p-2 hover:bg-white/5 transition-colors"
-        >
-          <ArrowLeft className="size-5" />
-        </Link>
-        <div className="min-w-0">
-          <h1 className="font-display text-lg sm:text-2xl font-bold">Запись клиента</h1>
-          <p className="text-xs sm:text-sm text-muted-foreground">
-            {new Date(booking.created_at).toLocaleString('ru-RU')}
-          </p>
+      <div className="flex items-center justify-between gap-3 mb-5 sm:mb-8">
+        <div className="flex items-center gap-3 min-w-0">
+          <Link
+            href="/admin/bookings"
+            className="rounded-xl border border-border p-2 hover:bg-white/5 transition-colors shrink-0"
+          >
+            <ArrowLeft className="size-5" />
+          </Link>
+          <div className="min-w-0">
+            <h1 className="font-display text-lg sm:text-2xl font-bold">Запись клиента</h1>
+            <p className="text-xs sm:text-sm text-muted-foreground">
+              {new Date(booking.created_at).toLocaleString('ru-RU')}
+            </p>
+          </div>
         </div>
+
+        {confirmingDelete ? (
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              disabled={updating}
+              onClick={() => setConfirmingDelete(false)}
+              className="rounded-xl border border-border px-3 py-2 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors disabled:opacity-50"
+            >
+              Отмена
+            </button>
+            <button
+              type="button"
+              disabled={updating}
+              onClick={handleDelete}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-red-500 px-3 py-2 text-xs font-semibold text-white hover:bg-red-600 transition-colors disabled:opacity-50"
+            >
+              {updating && <Loader2 className="size-3.5 animate-spin" />}
+              Удалить
+            </button>
+          </div>
+        ) : (
+          <button
+            type="button"
+            disabled={updating}
+            onClick={() => setConfirmingDelete(true)}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs sm:text-sm font-medium text-red-400 hover:bg-red-500/20 transition-colors shrink-0 disabled:opacity-50"
+          >
+            <Trash2 className="size-4" />
+            <span className="hidden sm:inline">Удалить</span>
+          </button>
+        )}
       </div>
 
       <div className={cn('inline-flex items-center gap-2 rounded-full border px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-medium mb-4 sm:mb-6', statusColors[booking.status])}>
