@@ -148,6 +148,10 @@
       padding: 0;
     }
 
+    .is-hidden {
+      display: none !important;
+    }
+
     /* Light Print-Friendly Header */
     .hero-header {
       background: var(--card);
@@ -734,6 +738,7 @@
       </span>
     </div>
     <div class="toolbar-actions">
+      <button type="button" class="btn" id="toggleEstimateBtn" aria-pressed="false">Скрыть индивидуальный расчёт</button>
       <button type="button" class="btn" id="toggleHighlightsBtn">Скрыть подсветку полей</button>
       <button type="button" class="btn btn-primary" onclick="window.print()">Печать / Сохранить в PDF</button>
     </div>
@@ -945,7 +950,7 @@
       </section>
 
       <!-- SECTION 3: CUSTOM FLEET CALCULATION -->
-      <section class="section avoid-break">
+      <section class="section avoid-break" id="estimateSection">
         <div class="section-header">
           <h2 class="section-title"><span class="section-num">3</span> Индивидуальный расчёт для вашего автопарка</h2>
           <span class="section-note">Редактируемая таблица расчёта</span>
@@ -1163,7 +1168,25 @@
       recalculate();
     }
 
+    function renumberSections() {
+      const sections = document.querySelectorAll('.content > .section');
+      let num = 1;
+      sections.forEach((section) => {
+        if (section.classList.contains('is-hidden')) return;
+        const badge = section.querySelector('.section-num');
+        if (badge) badge.textContent = String(num++);
+      });
+    }
+
     document.getElementById('estimateBody').addEventListener('input', recalculate);
+
+    document.getElementById('toggleEstimateBtn').addEventListener('click', function () {
+      const section = document.getElementById('estimateSection');
+      const hidden = section.classList.toggle('is-hidden');
+      this.textContent = hidden ? 'Показать индивидуальный расчёт' : 'Скрыть индивидуальный расчёт';
+      this.setAttribute('aria-pressed', String(hidden));
+      renumberSections();
+    });
 
     document.getElementById('toggleHighlightsBtn').addEventListener('click', function () {
       const sheet = document.getElementById('sheet');
@@ -1172,6 +1195,7 @@
     });
 
     recalculate();
+    renumberSections();
   </script>
 </body>
 </html>

@@ -4,13 +4,14 @@ import { useEffect, useState } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
-import { LayoutDashboard, CalendarDays, Send, LogOut, Loader2, Menu, X } from 'lucide-react'
+import { LayoutDashboard, CalendarDays, Send, FileText, LogOut, Loader2, Menu, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const navItems = [
   { href: '/admin', label: 'Дашборд', icon: LayoutDashboard },
   { href: '/admin/bookings', label: 'Записи', icon: CalendarDays },
   { href: '/admin/broadcast', label: 'Рассылка', icon: Send },
+  { href: '/admin/kp', label: 'КП', icon: FileText },
 ]
 
 export default function AdminLayout({
@@ -82,9 +83,9 @@ export default function AdminLayout({
       <head>
         <meta name="robots" content="noindex, nofollow" />
       </head>
-      <div className="min-h-screen bg-background">
+      <div className="min-h-screen bg-background print:min-h-0 print:bg-white">
         {/* Mobile top bar */}
-        <div className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between border-b border-border bg-card/80 backdrop-blur-xl px-4 py-3 lg:hidden">
+        <div className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between border-b border-border bg-card/80 backdrop-blur-xl px-4 py-3 lg:hidden print:hidden">
           <Link href="/admin" className="font-display text-lg font-bold text-primary">
             AutoTint
           </Link>
@@ -99,14 +100,14 @@ export default function AdminLayout({
         {/* Mobile overlay */}
         {sidebarOpen && (
           <div
-            className="fixed inset-0 z-40 bg-black/50 lg:hidden"
+            className="fixed inset-0 z-40 bg-black/50 lg:hidden print:hidden"
             onClick={() => setSidebarOpen(false)}
           />
         )}
 
         {/* Sidebar */}
         <aside className={cn(
-          'fixed inset-y-0 left-0 z-50 w-64 border-r border-border bg-card/95 backdrop-blur-xl transition-transform duration-200 lg:translate-x-0',
+          'fixed inset-y-0 left-0 z-50 w-64 border-r border-border bg-card/95 backdrop-blur-xl transition-transform duration-200 lg:translate-x-0 print:hidden',
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         )}>
           <div className="flex h-full flex-col">
@@ -153,7 +154,7 @@ export default function AdminLayout({
         </aside>
 
         {/* Main content */}
-        <main className="pt-16 pb-6 px-4 lg:ml-64 lg:pt-8 lg:px-8">
+        <main className="pt-16 pb-6 px-4 lg:ml-64 lg:pt-8 lg:px-8 print:ml-0 print:p-0">
           {children}
         </main>
       </div>
