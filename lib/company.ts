@@ -1,7 +1,7 @@
 export const company = {
   name: 'AutoTint',
   tagline: 'Премиальная тонировка автомобилей',
-  logo: '/images/logo.png',
+  logo: '/images/logo.jpeg',
   city: 'Гомель',
   address: 'ул. Полесская, 44А',
   fullAddress: 'г. Гомель, ул. Полесская, 44А',

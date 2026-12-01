@@ -18,8 +18,12 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-2">
-            <a href="#home" className="flex items-center gap-2">
-              <img src={company.logo} alt={company.name} className="w-44 h-auto" />
+            <a href="#home" className="inline-flex items-center gap-2">
+              <img
+                src={company.logo}
+                alt={company.name}
+                className="size-32 rounded-full object-cover"
+              />
             </a>
             <p className="mt-4 max-w-sm text-pretty text-sm leading-relaxed text-muted-foreground">
               {company.tagline} в Гомеле. Атермальные и защитные плёнки,

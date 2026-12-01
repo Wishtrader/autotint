@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Коммерческое предложение для организаций — AutoTint.Autos (Гомель)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* Светлая печатная версия на базе фирменных цветов сайта autotint.autos */
+    :root {
+      color-scheme: light;
+      --brand-dark: rgb(11, 13, 16);        /* --background сайта (для текста) */
+      --brand-surface: rgb(248, 247, 245);  /* --foreground сайта (для карточек) */
+      --brand-slate: rgb(33, 36, 40);       /* --secondary сайта */
+      --primary: rgb(240, 148, 58);         /* --primary сайта */
+      --primary-dark: rgb(184, 93, 8);      /* контрастный янтарный для белого фона */
+      --primary-foreground: rgb(53, 46, 29);
+      --primary-soft: rgba(240, 148, 58, 0.14);
+
+      --background: #ffffff;
+      --card: var(--brand-surface);
+      --foreground: var(--brand-dark);
+      --muted: #f1f0ed;
+      --muted-foreground: #525863;
+      --border: rgba(11, 13, 16, 0.12);
+      --destructive: rgb(196, 69, 54);
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: #eae9e5;
+      color: var(--foreground);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 13px;
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Toolbar (screen only) */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--brand-dark);
+      color: var(--brand-surface);
+      padding: 10px 24px;
+      border-bottom: 2px solid var(--primary);
+      box-shadow: 0 4px 18px rgba(11, 13, 16, 0.2);
+    }
+
+    .toolbar-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: #c8cad0;
+    }
+
+    .toolbar-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: var(--brand-slate);
+      color: var(--brand-surface);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn:hover {
+      background: rgb(46, 50, 56);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-foreground);
+    }
+
+    .btn-primary:hover {
+      background: rgb(217, 122, 40);
+      border-color: rgb(217, 122, 40);
+    }
+
+    /* A4 Sheet */
+    .sheet {
+      width: 210mm;
+      margin: 22px auto 40px;
+      background: var(--background);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 36px rgba(11, 13, 16, 0.1);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    /* Editable highlight on screen */
+    [contenteditable='true'] {
+      background: var(--primary-soft);
+      border-bottom: 1px dashed var(--primary-dark);
+      border-radius: 3px;
+      padding: 0 4px;
+      color: var(--foreground);
+      outline: none;
+      transition: background 0.15s, box-shadow 0.15s;
+    }
+
+    [contenteditable='true']:focus {
+      background: rgba(240, 148, 58, 0.26);
+      box-shadow: 0 0 0 2px rgba(240, 148, 58, 0.35);
+    }
+
+    .hide-highlights [contenteditable='true'] {
+      background: transparent;
+      border-bottom-color: transparent;
+      padding: 0;
+    }
+
+    /* Light Print-Friendly Header */
+    .hero-header {
+      background: var(--card);
+      color: var(--foreground);
+      padding: 22px 30px 18px;
+      border-bottom: 2.5px solid var(--primary);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-mark {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--primary);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--foreground);
+    }
+
+    .brand-name span {
+      color: var(--primary-dark);
+    }
+
+    .brand-sub {
+      margin-top: 4px;
+      font-size: 11.5px;
+      color: var(--muted-foreground);
+    }
+
+    .header-contacts {
+      text-align: right;
+      font-size: 11.5px;
+      color: var(--muted-foreground);
+      line-height: 1.55;
+    }
+
+    .header-contacts strong {
+      color: var(--foreground);
+      font-weight: 600;
+    }
+
+    .header-contacts a {
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .doc-title-row {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .doc-kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .doc-title {
+      margin: 0;
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--foreground);
+    }
+
+    .doc-meta-box {
+      display: grid;
+      grid-template-columns: auto auto;
+      gap: 3px 14px;
+      font-size: 11.5px;
+      background: var(--background);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 12px;
+      white-space: nowrap;
+    }
+
+    .doc-meta-box .lbl {
+      color: var(--muted-foreground);
+    }
+
+    /* Body content */
+    .content {
+      padding: 20px 30px 26px;
+    }
+
+    /* Recipient & Intro */
+    .recipient-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--primary);
+      border-radius: 6px;
+      padding: 11px 14px;
+      margin-bottom: 16px;
+    }
+
+    .recipient-item .field-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted-foreground);
+      margin-bottom: 3px;
+    }
+
+    .recipient-item .field-val {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--foreground);
+    }
+
+    .intro-text {
+      margin: 0 0 18px;
+      color: #2b3038;
+      font-size: 12.8px;
+    }
+
+    .intro-text strong {
+      color: var(--foreground);
+    }
+
+    /* Section headings */
+    .section {
+      margin-bottom: 18px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 5px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--foreground);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      background: var(--primary);
+      color: var(--primary-foreground);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .section-note {
+      font-size: 11px;
+      color: var(--muted-foreground);
+    }
+
+    /* B2B Benefits Grid */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 11px;
+    }
+
+    .kpi-val {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      line-height: 1.1;
+    }
+
+    .kpi-lbl {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--foreground);
+      margin-top: 4px;
+    }
+
+    .kpi-desc {
+      font-size: 10.8px;
+      color: var(--muted-foreground);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    .b2b-bullets {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 18px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .b2b-bullets li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 12px;
+      color: #2b3038;
+    }
+
+    .b2b-bullets li strong {
+      color: var(--foreground);
+    }
+
+    .b2b-bullets li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    /* Tables — light & printer-friendly */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      background: var(--background);
+    }
+
+    th,
+    td {
+      border: 1px solid var(--border);
+      padding: 6px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--muted);
+      color: var(--foreground);
+      font-weight: 700;
+      font-size: 11.2px;
+      letter-spacing: 0.02em;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .group-row td {
+      background: rgba(240, 148, 58, 0.13);
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary-foreground);
+      padding: 5px 9px;
+    }
+
+    .service-name {
+      font-weight: 600;
+      color: var(--foreground);
+      white-space: nowrap;
+    }
+
+    .service-desc {
+      color: #3b4048;
+      font-size: 11.5px;
+    }
+
+    .price-cell {
+      font-weight: 700;
+      color: var(--primary-dark);
+      white-space: nowrap;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sub-options {
+      margin-top: 3px;
+      font-size: 11px;
+      color: var(--muted-foreground);
+    }
+
+    .sub-options strong {
+      color: var(--foreground);
+    }
+
+    /* Fleet Estimate Table */
+    .estimate-table th.num,
+    .estimate-table td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .estimate-table th.center,
+    .estimate-table td.center {
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .estimate-total td {
+      background: var(--primary-soft);
+      color: var(--foreground);
+      font-weight: 700;
+      font-size: 12.5px;
+      border-top: 2px solid var(--primary);
+    }
+
+    .estimate-total td#totalSum {
+      color: var(--primary-dark);
+    }
+
+    .row-actions {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn-small {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--foreground);
+      border-radius: 6px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-small:hover {
+      background: var(--muted);
+    }
+
+    .btn-remove {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted-foreground);
+      font-size: 14px;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+
+    .btn-remove:hover {
+      color: var(--destructive);
+    }
+
+    /* Discount tiers */
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .tier-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 9px 11px;
+      background: var(--card);
+    }
+
+    .tier-head {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--foreground);
+    }
+
+    .tier-val {
+      margin-top: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    /* Process 4 steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .step-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 11px;
+      background: var(--background);
+    }
+
+    .step-num {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      line-height: 1;
+    }
+
+    .step-title {
+      margin-top: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--foreground);
+    }
+
+    .step-desc {
+      margin-top: 3px;
+      font-size: 11px;
+      color: var(--muted-foreground);
+      line-height: 1.38;
+    }
+
+    /* Terms & Requisites */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .info-box {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 11px 13px;
+      background: var(--card);
+      font-size: 11.8px;
+    }
+
+    .info-box h4 {
+      margin: 0 0 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--foreground);
+      border-bottom: 1.5px solid var(--primary);
+      padding-bottom: 4px;
+    }
+
+    .kv-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .kv-list li {
+      margin-bottom: 4px;
+      color: #3b4048;
+    }
+
+    .kv-list li strong {
+      color: var(--foreground);
+    }
+
+    /* Signature footer */
+    .sign-block {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1.5px solid var(--foreground);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 12px;
+      color: var(--foreground);
+    }
+
+    .sign-line {
+      min-width: 170px;
+      border-bottom: 1px solid var(--foreground);
+      display: inline-block;
+      margin: 0 6px;
+    }
+
+    .avoid-break {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* Print Styles */
+    @page {
+      size: A4;
+      margin: 10mm 12mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      html,
+      body {
+        background: #ffffff !important;
+        color: #0b0d10 !important;
+        font-size: 11.5px;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .sheet {
+        width: 100%;
+        margin: 0;
+        background: #ffffff !important;
+        border: none;
+        box-shadow: none;
+        border-radius: 0;
+      }
+
+      .hero-header {
+        padding: 14px 18px 12px;
+      }
+
+      .content {
+        padding: 14px 18px 14px;
+      }
+
+      th,
+      td {
+        border-color: #cfd3da;
+      }
+
+      [contenteditable='true'] {
+        background: transparent !important;
+        border-bottom: none !important;
+        padding: 0 !important;
+      }
+
+      .col-action {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div class="toolbar-info">
+      <span class="toolbar-dot"></span>
+      <span>
+        Нажмите на любое подсвеченное поле <strong>[в скобках]</strong> или ячейку расчёта, чтобы отредактировать текст перед печатью.
+      </span>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" class="btn" id="toggleHighlightsBtn">Скрыть подсветку полей</button>
+      <button type="button" class="btn btn-primary" onclick="window.print()">Печать / Сохранить в PDF</button>
+    </div>
+  </div>
+
+  <main class="sheet" id="sheet">
+    <!-- HEADER -->
+    <header class="hero-header avoid-break">
+      <div class="header-top">
+        <div class="brand-lockup">
+          <img
+            class="brand-mark"
+            src="../../public/images/logo.jpeg"
+            onerror="this.onerror=null;this.src='https://autotint.autos/images/logo.jpeg'"
+            alt="AutoTint.Autos"
+          />
+          <div>
+            <div class="brand-name">AutoTint<span>.Autos</span></div>
+            <div class="brand-sub">Премиальная тонировка, защита кузова и детейлинг</div>
+          </div>
+        </div>
+
+        <div class="header-contacts">
+          <div><strong>г. Гомель, ул. Полесская, 44А</strong></div>
+          <div>Тел.: <strong>+375 29 342 42 36</strong> · E-mail: <strong>info@autotint.by</strong></div>
+          <div>Пн–Сб: 9:00 – 20:00, Вс — по записи · <a href="https://autotint.autos">autotint.autos</a></div>
+        </div>
+      </div>
+
+      <div class="doc-title-row">
+        <div>
+          <div class="doc-kicker">Корпоративное обслуживание автопарков</div>
+          <h1 class="doc-title">Коммерческое предложение</h1>
+        </div>
+
+        <div class="doc-meta-box">
+          <span class="lbl">Исх. №:</span>
+          <span contenteditable="true">[001/2026]</span>
+          <span class="lbl">Дата:</span>
+          <span contenteditable="true">[01.12.2026]</span>
+          <span class="lbl">Действительно до:</span>
+          <span contenteditable="true">[31.12.2026]</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <div class="content">
+      <div class="recipient-bar avoid-break">
+        <div class="recipient-item">
+          <div class="field-label">Организация-получатель</div>
+          <div class="field-val" contenteditable="true">[ООО / ОАО / ИП «Наименование организации»]</div>
+        </div>
+        <div class="recipient-item">
+          <div class="field-label">Кому (ФИО, должность)</div>
+          <div class="field-val" contenteditable="true">[Директору / Руководителю автопарка И.О. Фамилия]</div>
+        </div>
+      </div>
+
+      <p class="intro-text">
+        Студия <strong>AutoTint.Autos</strong> (г. Гомель) предлагает вашей организации комплексное обслуживание служебного, коммерческого и представительского транспорта по договору и безналичному расчёту: профессиональную тонировку и бронирование стёкол, защиту ЛКП антигравийной плёнкой, оклейку, полировку и детейлинг-уход.
+      </p>
+
+      <!-- SECTION 1: ADVANTAGES -->
+      <section class="section avoid-break">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num">1</span> Почему организации работают с нами</h2>
+          <span class="section-note">Стандарты сервиса AutoTint.Autos</span>
+        </div>
+
+        <div class="benefits-grid">
+          <div class="kpi-card">
+            <div class="kpi-val">с 2025 г.</div>
+            <div class="kpi-lbl">Опыт работы</div>
+            <div class="kpi-desc">Работаем с автомобилями всех марок и классов в Гомеле.</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">200+</div>
+            <div class="kpi-lbl">Авто обслужено</div>
+            <div class="kpi-desc">Подтверждённое качество и рейтинг 4.9 из 5 по отзывам.</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">от 1 года</div>
+            <div class="kpi-lbl">Гарантия</div>
+            <div class="kpi-desc">Официальная гарантия на плёнку и работу мастера.</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">1.5 часа</div>
+            <div class="kpi-lbl">Средний срок</div>
+            <div class="kpi-desc">Минимальный простой техники — работаем в день заезда.</div>
+          </div>
+        </div>
+
+        <ul class="b2b-bullets">
+          <li><strong>Безналичный расчёт и документооборот:</strong> договор, счёт на оплату, акт выполненных работ.</li>
+          <li><strong>Подбор по ГОСТ и ПДД РБ:</strong> сертифицированные атермальные и классические плёнки.</li>
+          <li><strong>Чистый отапливаемый бокс:</strong> стабильное качество нанесения в любое время года.</li>
+          <li><strong>Приоритетная запись автопарков:</strong> согласованный график приёмки без очередей.</li>
+        </ul>
+      </section>
+
+      <!-- SECTION 2: SERVICES & PRICING -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num">2</span> Каталог услуг и базовые цены (autotint.autos)</h2>
+          <span class="section-note">Цены указаны в BYN с материалами</span>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">Услуга</th>
+              <th>Описание и назначение</th>
+              <th style="width: 17%; text-align: right;">Стоимость</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="group-row">
+              <td colspan="3">Тонировка и защита стёкол</td>
+            </tr>
+            <tr>
+              <td class="service-name">Атермальная плёнка</td>
+              <td class="service-desc">Отражает до 99% УФ и ИК-излучения. Снижает нагрев салона в жару без затемнения обзора.</td>
+              <td class="price-cell">от 250 BYN</td>
+            </tr>
+            <tr>
+              <td class="service-name">Классическая тонировка</td>
+              <td class="service-desc">Плёнки премиальных брендов с гарантией цвета. Уровень затемнения на выбор и по ГОСТ.</td>
+              <td class="price-cell">от 250 BYN</td>
+            </tr>
+            <tr>
+              <td class="service-name">Съёмная тонировка</td>
+              <td class="service-desc">Тонировка на жёсткой основе для передних стёкол. Легко снимается перед техосмотром и ставится обратно.</td>
+              <td class="price-cell">от 90 BYN</td>
+            </tr>
+            <tr>
+              <td class="service-name">Бронирование стёкол</td>
+              <td class="service-desc">Защитная плёнка от сколов, трещин и попыток взлома. Сохраняет стекло целым при ударе.</td>
+              <td class="price-cell">от 180 BYN</td>
+            </tr>
+            <tr>
+              <td class="service-name">Антидождь</td>
+              <td class="service-desc">Гидрофобное покрытие стёкол — вода быстро скатывается, улучшается обзор и безопасность в дождь.</td>
+              <td class="price-cell">150 BYN</td>
+            </tr>
+
+            <tr class="group-row">
+              <td colspan="3">Защита кузова, оклейка и оптика</td>
+            </tr>
+            <tr>
+              <td class="service-name">Оклейка кузова</td>
+              <td class="service-desc">Полная или частичная оклейка виниловой и защитной плёнкой. Смена цвета и защита ЛКП.</td>
+              <td class="price-cell">от 400 BYN</td>
+            </tr>
+            <tr>
+              <td class="service-name">Антигравийная плёнка</td>
+              <td class="service-desc">Защита ЛКП от сколов, пескоструя и дорожных повреждений. Цена зависит от площади оклейки.</td>
+              <td class="price-cell">индивидуально</td>
+            </tr>
+            <tr>
+              <td class="service-name">Цветная плёнка</td>
+              <td class="service-desc">Изменение внешнего вида авто без окрашивания — полностью или частично (в т.ч. под фирменный стиль).</td>
+              <td class="price-cell">индивидуально</td>
+            </tr>
+            <tr>
+              <td class="service-name">Тонировка фар</td>
+              <td class="service-desc">Аккуратное затемнение оптики с сохранением яркости света и соответствия требованиям.</td>
+              <td class="price-cell">от 60 BYN</td>
+            </tr>
+
+            <tr class="group-row">
+              <td colspan="3">Детейлинг, восстановление и уход</td>
+            </tr>
+            <tr>
+              <td class="service-name">Полировка кузова</td>
+              <td class="service-desc">Восстановление блеска ЛКП: удаление потёртостей, паутинки и следов неправильной мойки.</td>
+              <td class="price-cell">от 350 BYN</td>
+            </tr>
+            <tr>
+              <td class="service-name">Коррекция ЛКП</td>
+              <td class="service-desc">Устранение дефектов поверхности и подготовка кузова перед нанесением защитных составов.</td>
+              <td class="price-cell">индивидуально</td>
+            </tr>
+            <tr>
+              <td class="service-name">Защитное покрытие</td>
+              <td class="service-desc">
+                Подбор защиты кузова под желаемый срок службы и бюджет:
+                <div class="sub-options">Воск — <strong>100 BYN</strong> · Жидкое стекло — <strong>250 BYN</strong> · Керамика — <strong>450 BYN</strong></div>
+              </td>
+              <td class="price-cell">от 100 BYN</td>
+            </tr>
+            <tr>
+              <td class="service-name">Полировка фар</td>
+              <td class="service-desc">Реставрация поверхности фар — возвращаем оптике прозрачность и штатную яркость света.</td>
+              <td class="price-cell">от 50 BYN</td>
+            </tr>
+            <tr>
+              <td class="service-name">Химчистка салона</td>
+              <td class="service-desc">Глубокая очистка интерьера: текстиль, кожа, пластик, потолок. Актуально для регулярного ухода и предпродажной подготовки.</td>
+              <td class="price-cell">от 200 BYN</td>
+            </tr>
+            <tr>
+              <td class="service-name">Удаление вмятин</td>
+              <td class="service-desc">Беспокрасочное удаление вмятин без шпатлёвки и перекраски. Стоимость — после осмотра авто.</td>
+              <td class="price-cell">индивидуально</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SECTION 3: CUSTOM FLEET CALCULATION -->
+      <section class="section avoid-break">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num">3</span> Индивидуальный расчёт для вашего автопарка</h2>
+          <span class="section-note">Редактируемая таблица расчёта</span>
+        </div>
+
+        <table class="estimate-table" id="estimateTable">
+          <thead>
+            <tr>
+              <th style="width: 4%;" class="center">№</th>
+              <th style="width: 26%;">Автомобиль / класс ТС</th>
+              <th style="width: 30%;">Услуга</th>
+              <th style="width: 9%;" class="center">Кол-во</th>
+              <th style="width: 12%;" class="num">Цена, BYN</th>
+              <th style="width: 8%;" class="center">Скидка %</th>
+              <th style="width: 11%;" class="num">Сумма, BYN</th>
+              <th style="width: 28px;" class="center col-action no-print"></th>
+            </tr>
+          </thead>
+          <tbody id="estimateBody">
+            <tr>
+              <td class="center row-index">1</td>
+              <td contenteditable="true">[Volkswagen Polo / седан]</td>
+              <td contenteditable="true">[Классическая тонировка]</td>
+              <td class="center qty" contenteditable="true">3</td>
+              <td class="num price" contenteditable="true">250</td>
+              <td class="center disc" contenteditable="true">5</td>
+              <td class="num row-total">712.50</td>
+              <td class="center col-action no-print"><button type="button" class="btn-remove" title="Удалить строку" onclick="removeRow(this)">×</button></td>
+            </tr>
+            <tr>
+              <td class="center row-index">2</td>
+              <td contenteditable="true">[Коммерческий авто]</td>
+              <td contenteditable="true">[Атермальная плёнка]</td>
+              <td class="center qty" contenteditable="true">2</td>
+              <td class="num price" contenteditable="true">250</td>
+              <td class="center disc" contenteditable="true">5</td>
+              <td class="num row-total">475.00</td>
+              <td class="center col-action no-print"><button type="button" class="btn-remove" title="Удалить строку" onclick="removeRow(this)">×</button></td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr class="estimate-total">
+              <td colspan="3">ИТОГО по коммерческому предложению</td>
+              <td class="center" id="totalQty">5</td>
+              <td></td>
+              <td></td>
+              <td class="num" id="totalSum">1 187.50 BYN</td>
+              <td class="col-action no-print"></td>
+            </tr>
+          </tfoot>
+        </table>
+
+        <div class="row-actions no-print">
+          <button type="button" class="btn-small" onclick="addEstimateRow()">+ Добавить позицию в расчёт</button>
+          <span class="section-note">Сумма пересчитывается автоматически (или введите свой текст, например «по осмотру»).</span>
+        </div>
+
+        <div class="tiers-grid">
+          <div class="tier-card">
+            <div class="tier-head">Пакет «Малый автопарк» (3–5 авто)</div>
+            <div class="tier-val" contenteditable="true">[Скидка 5% / индивидуальный расчёт]</div>
+          </div>
+          <div class="tier-card">
+            <div class="tier-head">Пакет «Корпоративный» (6–10 авто)</div>
+            <div class="tier-val" contenteditable="true">[Скидка 10% + приоритетная запись]</div>
+          </div>
+          <div class="tier-card">
+            <div class="tier-head">Пакет «Крупный парк» (от 10 авто)</div>
+            <div class="tier-val" contenteditable="true">[Спецтариф и выездной осмотр]</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: WORKFLOW -->
+      <section class="section avoid-break">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num">4</span> Порядок выполнения работ</h2>
+          <span class="section-note">Прозрачный процесс от заявки до закрытия документов</span>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <div class="step-title">Консультация и смета</div>
+            <div class="step-desc">Согласуем список ТС, подбираем плёнки по ГОСТ и задачам, фиксируем график заезда.</div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <div class="step-title">Подготовка авто</div>
+            <div class="step-desc">Моем и обезжириваем поверхности, при необходимости снимаем уплотнители.</div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <div class="step-title">Выполнение работ</div>
+            <div class="step-desc">Аккуратно выкраиваем и наносим материалы в чистом отапливаемом боксе.</div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">04</div>
+            <div class="step-title">Приёмка и документы</div>
+            <div class="step-desc">Проверяем результат вместе с представителем заказчика, выдаём гарантию и акт.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: TERMS & REQUISITES -->
+      <section class="section avoid-break">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num">5</span> Условия сотрудничества и реквизиты</h2>
+        </div>
+
+        <div class="two-col">
+          <div class="info-box">
+            <h4>Условия оплаты и выполнения</h4>
+            <ul class="kv-list">
+              <li><strong>Форма расчёта:</strong> <span contenteditable="true">[безналичный расчёт по счёту / оплата картой]</span></li>
+              <li><strong>Порядок оплаты:</strong> <span contenteditable="true">[100% предоплата / 50% аванс + 50% по акту]</span></li>
+              <li><strong>Срок выполнения:</strong> <span contenteditable="true">[от 1,5 часов на 1 авто; партия по графику]</span></li>
+              <li><strong>Гарантийные обязательства:</strong> от 1 года (гарантийный талон на каждый автомобиль).</li>
+              <li><strong>Запись и вопросы:</strong> +375 29 342 42 36 (Telegram, Viber, WhatsApp)</li>
+            </ul>
+          </div>
+
+          <div class="info-box">
+            <h4>Реквизиты Исполнителя</h4>
+            <ul class="kv-list">
+              <li><strong>Наименование:</strong> <span contenteditable="true">[ИП Фамилия И.О. / ООО «...»]</span></li>
+              <li><strong>УНП:</strong> <span contenteditable="true">[XXXXXXXXX]</span> · <strong>Налог:</strong> <span contenteditable="true">[Без НДС]</span></li>
+              <li><strong>Юр. адрес:</strong> <span contenteditable="true">[г. Гомель, ...]</span></li>
+              <li><strong>Адрес студии:</strong> г. Гомель, ул. Полесская, 44А</li>
+              <li><strong>IBAN:</strong> <span contenteditable="true">[BYXX XXXX XXXX XXXX XXXX XXXX XXXX]</span></li>
+              <li><strong>Банк / БИК:</strong> <span contenteditable="true">[Наименование банка, БИК XXXXXXXX]</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sign-block">
+          <div>
+            С уважением, <span contenteditable="true">[Руководитель студии AutoTint.Autos]</span>
+            <span class="sign-line"></span>
+            / <span contenteditable="true">[И.О. Фамилия]</span> /
+          </div>
+          <div style="color: var(--muted-foreground); font-size: 11px;">
+            М.П. (при наличии) · https://autotint.autos
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    function parseNum(text) {
+      const cleaned = (text || '').replace(/\s+/g, '').replace(',', '.');
+      const val = parseFloat(cleaned);
+      return Number.isFinite(val) ? val : null;
+    }
+
+    function formatMoney(num) {
+      return num.toLocaleString('ru-RU', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      });
+    }
+
+    function recalculate() {
+      const tbody = document.getElementById('estimateBody');
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+      let totalQty = 0;
+      let totalSum = 0;
+
+      rows.forEach((row, idx) => {
+        const indexCell = row.querySelector('.row-index');
+        if (indexCell) indexCell.textContent = String(idx + 1);
+
+        const qty = parseNum(row.querySelector('.qty')?.textContent);
+        const price = parseNum(row.querySelector('.price')?.textContent);
+        const disc = parseNum(row.querySelector('.disc')?.textContent) ?? 0;
+        const totalCell = row.querySelector('.row-total');
+
+        if (qty !== null) totalQty += qty;
+
+        if (qty !== null && price !== null && totalCell) {
+          const line = qty * price * (1 - Math.min(Math.max(disc, 0), 100) / 100);
+          totalSum += line;
+          totalCell.textContent = formatMoney(line);
+        } else if (totalCell && !totalCell.textContent.trim()) {
+          totalCell.textContent = '—';
+        }
+      });
+
+      document.getElementById('totalQty').textContent = String(totalQty);
+      document.getElementById('totalSum').textContent = formatMoney(totalSum) + ' BYN';
+    }
+
+    function addEstimateRow() {
+      const tbody = document.getElementById('estimateBody');
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="center row-index"></td>
+        <td contenteditable="true">[Марка / модель авто]</td>
+        <td contenteditable="true">[Услуга]</td>
+        <td class="center qty" contenteditable="true">1</td>
+        <td class="num price" contenteditable="true">250</td>
+        <td class="center disc" contenteditable="true">0</td>
+        <td class="num row-total">250.00</td>
+        <td class="center col-action no-print"><button type="button" class="btn-remove" title="Удалить строку" onclick="removeRow(this)">×</button></td>
+      `;
+      tbody.appendChild(tr);
+      recalculate();
+    }
+
+    function removeRow(btn) {
+      const tbody = document.getElementById('estimateBody');
+      if (tbody.rows.length <= 1) return;
+      btn.closest('tr').remove();
+      recalculate();
+    }
+
+    document.getElementById('estimateBody').addEventListener('input', recalculate);
+
+    document.getElementById('toggleHighlightsBtn').addEventListener('click', function () {
+      const sheet = document.getElementById('sheet');
+      const hidden = sheet.classList.toggle('hide-highlights');
+      this.textContent = hidden ? 'Показать подсветку полей' : 'Скрыть подсветку полей';
+    });
+
+    recalculate();
+  </script>
+</body>
+</html>

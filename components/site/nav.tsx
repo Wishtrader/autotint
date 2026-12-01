@@ -55,7 +55,11 @@ export function Nav() {
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:h-20">
         <a href="#home" className="flex items-center gap-2">
-          <img src={company.logo} alt={company.name} className="w-24 h-auto" />
+          <img
+            src={company.logo}
+            alt={company.name}
+            className="size-12 rounded-full object-cover lg:size-14"
+          />
         </a>
 
         <div className="hidden items-center gap-8 lg:flex">
