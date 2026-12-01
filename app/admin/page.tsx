@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { CalendarDays, Clock, CheckCircle2, XCircle, Users } from 'lucide-react'
 import Link from 'next/link'
+import { cn, formatBookingDate } from '@/lib/utils'
 
 interface Stats {
   total: number
@@ -18,8 +19,8 @@ interface RecentBooking {
   name: string
   car: string
   service: string
-  booking_date: string
-  booking_time: string
+  booking_date: string | null
+  booking_time: string | null
   status: string
   created_at: string
 }
@@ -153,12 +154,8 @@ export default function AdminDashboard() {
                   </p>
                 </div>
                 <div className="text-right shrink-0">
-                  <p className="text-xs sm:text-sm">
-                    {new Date(booking.booking_date).toLocaleDateString('ru-RU', {
-                      day: 'numeric',
-                      month: 'short',
-                    })}{' '}
-                    {booking.booking_time}
+                  <p className={cn('text-xs sm:text-sm', !booking.booking_date && 'text-muted-foreground')}>
+                    {formatBookingDate(booking.booking_date, booking.booking_time)}
                   </p>
                   <span className={`inline-block mt-1 rounded-full px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-xs font-medium ${statusColors[booking.status]}`}>
                     {statusLabels[booking.status]}

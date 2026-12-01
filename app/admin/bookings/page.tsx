@@ -3,7 +3,7 @@
 import { useEffect, useState, useRef } from 'react'
 import Link from 'next/link'
 import { Search, ChevronDown, X, SlidersHorizontal } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { cn, formatBookingDate } from '@/lib/utils'
 
 interface Booking {
   id: string
@@ -11,8 +11,8 @@ interface Booking {
   phone: string
   car: string
   service: string
-  booking_date: string
-  booking_time: string
+  booking_date: string | null
+  booking_time: string | null
   status: string
   created_at: string
 }
@@ -38,6 +38,7 @@ const dateFilters = [
   { value: 'week', label: 'Эта неделя' },
   { value: 'month', label: 'Этот месяц' },
   { value: 'past', label: 'Прошедшие' },
+  { value: 'no_date', label: 'Без даты (заявки)' },
 ]
 
 function DropdownFilter({
@@ -182,6 +183,9 @@ export default function BookingsPage() {
 
   const filterByDateRange = (b: Booking): boolean => {
     if (dateFilter === 'all') return true
+    if (dateFilter === 'no_date') return !b.booking_date
+    if (!b.booking_date) return false
+
     const today = new Date()
     today.setHours(0, 0, 0, 0)
     const bookingDate = new Date(b.booking_date + 'T00:00:00')
@@ -224,8 +228,8 @@ export default function BookingsPage() {
 
   const sorted = [...filtered].sort((a, b) => {
     if (sortField === 'date') {
-      const da = a.booking_date + (a.booking_time || '')
-      const db = b.booking_date + (b.booking_time || '')
+      const da = a.booking_date ? `${a.booking_date}T${a.booking_time || '00:00'}` : a.created_at
+      const db = b.booking_date ? `${b.booking_date}T${b.booking_time || '00:00'}` : b.created_at
       return sortDir === 'asc' ? da.localeCompare(db) : db.localeCompare(da)
     }
     return sortDir === 'asc' ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name)
@@ -353,13 +357,8 @@ export default function BookingsPage() {
                       </td>
                       <td className="p-4 text-sm">{booking.car}</td>
                       <td className="p-4 text-sm">{booking.service}</td>
-                      <td className="p-4 text-sm">
-                        {new Date(booking.booking_date).toLocaleDateString('ru-RU', {
-                          day: 'numeric',
-                          month: 'short',
-                          year: 'numeric',
-                        })}{' '}
-                        {booking.booking_time}
+                      <td className={cn('p-4 text-sm', !booking.booking_date && 'text-muted-foreground')}>
+                        {formatBookingDate(booking.booking_date, booking.booking_time, { includeYear: true })}
                       </td>
                       <td className="p-4">
                         <span className={cn('inline-block rounded-full px-2.5 py-0.5 text-xs font-medium', statusColors[booking.status])}>
@@ -431,11 +430,7 @@ export default function BookingsPage() {
                   <p className="text-xs text-muted-foreground mb-2">{booking.car} · {booking.service}</p>
                   <div className="flex items-center justify-between">
                     <p className="text-xs text-muted-foreground">
-                      {new Date(booking.booking_date).toLocaleDateString('ru-RU', {
-                        day: 'numeric',
-                        month: 'short',
-                      })}{' '}
-                      {booking.booking_time}
+                      {formatBookingDate(booking.booking_date, booking.booking_time)}
                     </p>
                     <select
                       value={booking.status}

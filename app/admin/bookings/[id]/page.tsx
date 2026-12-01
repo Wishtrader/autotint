@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { useParams } from 'next/navigation'
 import { ArrowLeft, Phone, Car, CalendarDays, Clock, User, MessageSquare, CheckCircle2, XCircle, Loader2 } from 'lucide-react'
 import Link from 'next/link'
-import { cn } from '@/lib/utils'
+import { cn, formatBookingDate } from '@/lib/utils'
 
 interface Booking {
   id: string
@@ -12,8 +12,8 @@ interface Booking {
   phone: string
   car: string
   service: string
-  booking_date: string
-  booking_time: string
+  booking_date: string | null
+  booking_time: string | null
   comment: string | null
   status: string
   admin_note: string | null
@@ -165,13 +165,8 @@ export default function BookingDetailPage() {
             <CalendarDays className="size-4 sm:size-5 text-muted-foreground shrink-0" />
             <div>
               <p className="text-xs sm:text-sm text-muted-foreground">Дата и время</p>
-              <p className="font-medium text-sm sm:text-base">
-                {new Date(booking.booking_date).toLocaleDateString('ru-RU', {
-                  day: 'numeric',
-                  month: 'long',
-                  year: 'numeric',
-                })}{' '}
-                {booking.booking_time}
+              <p className={cn('font-medium text-sm sm:text-base', !booking.booking_date && 'text-muted-foreground')}>
+                {formatBookingDate(booking.booking_date, booking.booking_time, { month: 'long', includeYear: true })}
               </p>
             </div>
           </div>

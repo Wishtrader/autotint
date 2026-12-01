@@ -5,6 +5,7 @@ import { BookingProvider } from '@/components/site/booking-context'
 import { TWAProvider } from '@/components/site/twa-context'
 import { Analytics } from '@/components/site/analytics'
 import { ConversionTracking } from '@/components/site/conversion-tracking'
+import { ChatWidget } from '@/components/site/chat-widget'
 import { SITE_URL } from '@/lib/site'
 import { company } from '@/lib/company'
 import './globals.css'
@@ -130,13 +131,7 @@ export default function RootLayout({
         <Analytics />
         <ConversionTracking />
         {process.env.NODE_ENV === 'production' && <VercelAnalytics />}
-        <script
-          src="https://grillme.space/widget/chatbot-widget.js"
-          data-chatbot-id="29b3e0b8-59f9-420a-a0ad-d24bebb4abf5"
-          data-api-url="https://grillme.space"
-          data-title="AutoTINT"
-          data-primary-color="#f0943b"
-        />
+        <ChatWidget />
       </body>
     </html>
   )
