@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { CalendarDays, Clock, CheckCircle2, XCircle } from 'lucide-react'
+import { CalendarDays, Clock, CheckCircle2, XCircle, Users } from 'lucide-react'
 import Link from 'next/link'
 
 interface Stats {
@@ -24,9 +24,20 @@ interface RecentBooking {
   created_at: string
 }
 
+interface RecentSubscriber {
+  id: number
+  telegram_id: number
+  first_name: string | null
+  last_name: string | null
+  username: string | null
+  started_at: string
+}
+
 export default function AdminDashboard() {
   const [stats, setStats] = useState<Stats | null>(null)
   const [recent, setRecent] = useState<RecentBooking[]>([])
+  const [subscribersCount, setSubscribersCount] = useState(0)
+  const [recentSubscribers, setRecentSubscribers] = useState<RecentSubscriber[]>([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -34,11 +45,21 @@ export default function AdminDashboard() {
       const now = new Date()
       const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
 
-      const res = await fetch(`/api/bookings?date=${today}`)
-      const { bookings: todayBookings } = await res.json()
+      const [resToday, resAll, resUsers] = await Promise.all([
+        fetch(`/api/bookings?date=${today}`),
+        fetch('/api/bookings'),
+        fetch('/api/telegram/users').catch(() => null),
+      ])
 
-      const resAll = await fetch('/api/bookings')
+      const { bookings: todayBookings } = await resToday.json()
       const { bookings: allBookings } = await resAll.json()
+
+      if (resUsers?.ok) {
+        const { users } = await resUsers.json()
+        const list: RecentSubscriber[] = users || []
+        setSubscribersCount(list.length)
+        setRecentSubscribers(list.slice(0, 5))
+      }
 
       const all = allBookings || []
       setStats({
@@ -145,6 +166,54 @@ export default function AdminDashboard() {
                 </div>
               </Link>
             ))
+          )}
+        </div>
+      </div>
+
+      <div className="mt-5 sm:mt-8 rounded-xl border border-border bg-card">
+        <div className="flex items-center justify-between border-b border-border p-3 sm:p-4">
+          <div className="flex items-center gap-2">
+            <Users className="size-4 text-primary" />
+            <h2 className="font-semibold text-sm sm:text-base">Подписчики бота</h2>
+            <span className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">
+              {subscribersCount}
+            </span>
+          </div>
+          <Link
+            href="/admin/subscribers"
+            className="text-xs sm:text-sm text-primary hover:underline"
+          >
+            Все →
+          </Link>
+        </div>
+        <div className="divide-y divide-border">
+          {recentSubscribers.length === 0 ? (
+            <p className="p-6 text-center text-muted-foreground text-sm">Нет подписчиков</p>
+          ) : (
+            recentSubscribers.map((sub) => {
+              const name = [sub.first_name, sub.last_name].filter(Boolean).join(' ') || 'Без имени'
+              return (
+                <div
+                  key={sub.id}
+                  className="flex items-center justify-between p-3 sm:p-4 gap-3"
+                >
+                  <div className="min-w-0">
+                    <p className="font-medium text-sm sm:text-base truncate">{name}</p>
+                    <p className="text-xs sm:text-sm text-muted-foreground truncate">
+                      {sub.username ? `@${sub.username}` : `ID ${sub.telegram_id}`}
+                    </p>
+                  </div>
+                  <div className="text-right shrink-0">
+                    <p className="text-xs sm:text-sm text-muted-foreground">
+                      {new Date(sub.started_at).toLocaleDateString('ru-RU', {
+                        day: 'numeric',
+                        month: 'short',
+                      })}
+                    </p>
+                  </div>
+                </div>
+              )
+            })
           )}
         </div>
       </div>
