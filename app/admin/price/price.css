@@ -341,6 +341,10 @@
     padding-bottom: 6px;
   }
 
+  .price-logo {
+    box-shadow: none !important;
+  }
+
   .price-row {
     padding: 4px 2px;
   }
