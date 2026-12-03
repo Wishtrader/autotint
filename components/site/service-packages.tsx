@@ -10,8 +10,18 @@ export function ServicePackages() {
   const { openBooking } = useBooking()
 
   return (
-    <section id="packages" className="relative py-16 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+    <section id="packages" className="relative overflow-hidden py-16 sm:py-24">
+      <div className="pointer-events-none absolute inset-0">
+        <img
+          src="/images/packages-bg.png"
+          alt=""
+          aria-hidden="true"
+          className="size-full object-cover object-center opacity-25"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-background via-background/70 to-background" />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-primary">
             Пакеты услуг
@@ -30,7 +40,7 @@ export function ServicePackages() {
               <motion.article
                 whileHover={{ y: -6 }}
                 transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card p-5 sm:p-6"
+                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card/90 p-5 backdrop-blur-sm sm:p-6"
               >
                 <div className="mb-4 flex items-center justify-between gap-3">
                   <h3 className="font-display text-lg font-extrabold tracking-wide text-primary sm:text-xl">
