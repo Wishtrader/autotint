@@ -20,7 +20,7 @@ interface TreatmentStep {
   description: string
 }
 
-const PRIMARY_STEPS: TreatmentStep[] = [
+const TREATMENT_STEPS: TreatmentStep[] = [
   {
     title: 'Предварительная мойка',
     description:
@@ -47,19 +47,11 @@ const PRIMARY_STEPS: TreatmentStep[] = [
       'Обрабатываются внутренние элементы дверей — стеклоподъёмники, замки, ручки дверей и электрические датчики и разъемы. Осуществляется через технологические отверстия, предусмотренные заводом-изготовителем.',
   },
   {
-    title: 'Обработка колёсных арок',
+    title: 'Обработка колёсных арок и финишная мойка',
     description:
-      'Включает обработку всех элементов, находящихся в колёсной арке (амортизаторы, пружины, гидравлические магистрали, топливные трубопроводы).',
-  },
-  {
-    title: 'Финишная мойка автомобиля',
-    description: 'Мойка кузова снаружи специальным составом.',
+      'Включает обработку всех элементов, находящихся в колёсной арке (амортизаторы, пружины, гидравлические магистрали, топливные трубопроводы), а также финишную мойку кузова снаружи специальным составом.',
   },
 ]
-
-const REPEAT_STEPS: TreatmentStep[] = PRIMARY_STEPS.filter(
-  (step) => step.title !== 'Обработка скрытых полостей',
-)
 
 interface FaqItem {
   question: string
@@ -107,10 +99,7 @@ const FAQ_ITEMS: FaqItem[] = [
 
 export function Anticor() {
   const { openBooking } = useBooking()
-  const [treatmentTab, setTreatmentTab] = useState<'primary' | 'repeat'>('primary')
   const [openFaq, setOpenFaq] = useState<number | null>(0)
-
-  const steps = treatmentTab === 'primary' ? PRIMARY_STEPS : REPEAT_STEPS
 
   return (
     <section id="anticor" className="relative py-20 sm:py-28">
@@ -151,46 +140,17 @@ export function Anticor() {
 
         {/* What's included */}
         <div className="mt-16">
-          <Reveal className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="mb-1.5 text-xs font-semibold uppercase tracking-widest text-primary">
-                Этапы работ
-              </p>
-              <h3 className="font-display text-2xl font-bold sm:text-3xl">
-                Что включает в себя антикоррозионная защита
-              </h3>
-            </div>
-
-            <div className="inline-flex rounded-full border border-border bg-card p-1 self-start sm:self-auto">
-              <button
-                type="button"
-                onClick={() => setTreatmentTab('primary')}
-                className={cn(
-                  'rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm',
-                  treatmentTab === 'primary'
-                    ? 'bg-primary text-primary-foreground'
-                    : 'text-muted-foreground hover:text-foreground',
-                )}
-              >
-                Первичная обработка
-              </button>
-              <button
-                type="button"
-                onClick={() => setTreatmentTab('repeat')}
-                className={cn(
-                  'rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm',
-                  treatmentTab === 'repeat'
-                    ? 'bg-primary text-primary-foreground'
-                    : 'text-muted-foreground hover:text-foreground',
-                )}
-              >
-                Повторная обработка
-              </button>
-            </div>
+          <Reveal>
+            <p className="mb-1.5 text-xs font-semibold uppercase tracking-widest text-primary">
+              Этапы работ
+            </p>
+            <h3 className="font-display text-2xl font-bold sm:text-3xl">
+              Что включает в себя антикоррозионная защита
+            </h3>
           </Reveal>
 
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {steps.map((step, index) => (
+            {TREATMENT_STEPS.map((step, index) => (
               <div
                 key={step.title}
                 className="flex flex-col rounded-2xl border border-border bg-card p-6"
