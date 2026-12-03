@@ -24,7 +24,18 @@ export function ServicePackages() {
           </p>
         </Reveal>
 
-        <Stagger className="mt-10 grid grid-cols-1 gap-4 sm:mt-14 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+        <Reveal className="mt-10 flex justify-center">
+          <div className="relative flex w-full max-w-md items-center justify-center sm:max-w-lg">
+            <div className="pointer-events-none absolute inset-x-10 bottom-2 h-14 rounded-full bg-primary/20 blur-2xl" />
+            <img
+              src="/images/price-car.png"
+              alt="Оклейка автомобиля защитной плёнкой"
+              className="relative z-10 h-auto w-full max-w-[340px] object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.75)] sm:max-w-[420px]"
+            />
+          </div>
+        </Reveal>
+
+        <Stagger className="mt-10 grid grid-cols-1 gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
           {DEFAULT_PRICE_PACKAGES.map((pkg) => (
             <StaggerItem key={pkg.id}>
               <motion.article
