@@ -1,0 +1,345 @@
+/* Печатный прайс-лист в фирменных цветах AutoTint.Autos */
+.price-sheet {
+  --pl-bg: rgb(11, 13, 16);
+  --pl-surface: rgb(19, 22, 26);
+  --pl-fg: rgb(248, 247, 245);
+  --pl-muted: rgb(168, 169, 173);
+  --pl-primary: rgb(240, 148, 58);
+  --pl-primary-soft: rgba(240, 148, 58, 0.16);
+  --pl-border: rgba(255, 255, 255, 0.1);
+
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 12mm 14mm 12mm;
+  background:
+    radial-gradient(ellipse 80% 35% at 50% 0%, rgba(240, 148, 58, 0.12), transparent 70%),
+    radial-gradient(ellipse 60% 30% at 50% 100%, rgba(240, 148, 58, 0.06), transparent 70%),
+    var(--pl-bg);
+  color: var(--pl-fg);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  font-family: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+.price-sheet *,
+.price-sheet *::before,
+.price-sheet *::after {
+  box-sizing: border-box;
+}
+
+/* Editable inputs */
+.price-editable {
+  background: transparent;
+  border: 1px dashed transparent;
+  border-radius: 6px;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-align: inherit;
+  outline: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.price-sheet:not(.price-preview) .price-editable:hover {
+  border-color: rgba(240, 148, 58, 0.45);
+  background: rgba(240, 148, 58, 0.06);
+}
+
+.price-sheet:not(.price-preview) .price-editable:focus {
+  border-color: var(--pl-primary);
+  background: var(--pl-primary-soft);
+}
+
+/* Header */
+.price-header {
+  text-align: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--pl-border);
+}
+
+.price-brand-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.price-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--pl-primary);
+  box-shadow: 0 0 14px rgba(240, 148, 58, 0.25);
+  flex-shrink: 0;
+}
+
+.price-brand-input {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(248, 247, 245, 0.85);
+  padding: 2px 6px;
+  width: auto;
+  min-width: 140px;
+}
+
+.price-main-title {
+  font-family: var(--font-space-grotesk), 'Space Grotesk', 'Inter', sans-serif;
+  font-size: 46px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pl-fg);
+  width: 100%;
+  text-align: center;
+  padding: 2px 8px;
+}
+
+.price-subtitle {
+  font-family: var(--font-space-grotesk), 'Space Grotesk', 'Inter', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pl-primary);
+  width: 100%;
+  text-align: center;
+  margin-top: 4px;
+  padding: 2px 8px;
+}
+
+.price-phone {
+  font-family: var(--font-space-grotesk), 'Space Grotesk', 'Inter', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--pl-fg);
+  width: 100%;
+  text-align: center;
+  margin-top: 2px;
+  padding: 2px 8px;
+}
+
+/* Rows */
+.price-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.price-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.5fr 0.9fr 0.85fr;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--pl-border);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.price-row:last-child {
+  border-bottom: none;
+}
+
+.price-row-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.price-row-title {
+  font-family: var(--font-space-grotesk), 'Space Grotesk', 'Inter', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: var(--pl-primary);
+  width: 100%;
+  padding: 2px 4px;
+  margin-left: -4px;
+}
+
+.price-row-desc {
+  font-size: 10.5px;
+  line-height: 1.38;
+  color: var(--pl-muted);
+  width: 100%;
+  resize: none;
+  overflow: hidden;
+  padding: 2px 4px;
+  margin-left: -4px;
+  field-sizing: content;
+}
+
+.price-row-car {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 0;
+}
+
+.price-car-img {
+  width: 132px;
+  max-height: 68px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.75));
+  user-select: none;
+  pointer-events: none;
+}
+
+.price-row-cost {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.price-cost-prefix {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--pl-muted);
+  width: 26px;
+  text-align: right;
+  padding: 2px;
+}
+
+.price-cost-value {
+  font-family: var(--font-space-grotesk), 'Space Grotesk', 'Inter', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--pl-fg);
+  width: 78px;
+  text-align: right;
+  padding: 2px 4px;
+}
+
+.price-cost-currency {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--pl-muted);
+  width: 36px;
+  text-align: left;
+  padding: 2px;
+}
+
+/* Row hover actions (hidden on print & preview) */
+.price-row-actions {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.price-row:hover .price-row-actions,
+.price-row:focus-within .price-row-actions {
+  opacity: 1;
+}
+
+.price-sheet.price-preview .price-row-actions {
+  display: none;
+}
+
+.price-row-btn {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--pl-surface);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--pl-muted);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.price-row-btn:hover {
+  color: var(--pl-fg);
+  border-color: var(--pl-primary);
+}
+
+.price-row-btn.danger:hover {
+  color: rgb(239, 68, 68);
+  border-color: rgb(239, 68, 68);
+}
+
+/* Footer */
+.price-footer {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--pl-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--pl-muted);
+}
+
+.price-footer-input {
+  font-size: 10px;
+  color: var(--pl-muted);
+  padding: 2px 4px;
+}
+
+/* Print Styles */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  .price-sheet,
+  .price-sheet * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body {
+    background: rgb(11, 13, 16) !important;
+    color: rgb(248, 247, 245) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .price-no-print {
+    display: none !important;
+  }
+
+  .price-sheet {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 10mm 14mm;
+  }
+
+  .price-editable {
+    border-color: transparent !important;
+    background: transparent !important;
+  }
+
+  .price-row-actions {
+    display: none !important;
+  }
+}

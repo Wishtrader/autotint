@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
-import { LayoutDashboard, CalendarDays, Send, FileText, Users, Building2, LogOut, Loader2, Menu, X } from 'lucide-react'
+import { LayoutDashboard, CalendarDays, Send, FileText, Tag, Users, Building2, LogOut, Loader2, Menu, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const navItems = [
@@ -14,6 +14,7 @@ const navItems = [
   { href: '/admin/organizations', label: 'Организации', icon: Building2 },
   { href: '/admin/broadcast', label: 'Рассылка', icon: Send },
   { href: '/admin/kp', label: 'КП', icon: FileText },
+  { href: '/admin/price', label: 'Прайс-лист', icon: Tag },
 ]
 
 export default function AdminLayout({
