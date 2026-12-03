@@ -1,8 +1,6 @@
 'use client'
 
-import { useState } from 'react'
-import { ArrowUpRight, CheckCircle2, ChevronDown, ShieldCheck } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { ArrowUpRight, CheckCircle2, ShieldCheck } from 'lucide-react'
 import { Reveal, Stagger, StaggerItem } from './reveal'
 import { useBooking } from './booking-context'
 
@@ -53,53 +51,8 @@ const TREATMENT_STEPS: TreatmentStep[] = [
   },
 ]
 
-interface FaqItem {
-  question: string
-  paragraphs: string[]
-  bullets?: string[]
-}
-
-const FAQ_ITEMS: FaqItem[] = [
-  {
-    question: 'Какие средства для обработки Вы используете?',
-    paragraphs: [
-      'Используется современный высокотехнологичный состав KROWN T40. KROWN T40 — это прозрачное средство без запаха, экологически чистое и безопасное для окружающей среды.',
-    ],
-  },
-  {
-    question: 'Почему обработка занимает всего 2 часа?',
-    paragraphs: [],
-    bullets: [
-      'Химическая формула и технология нанесения состава KROWN T40 исключает необходимость пескоструйной обработки, частичной разборки и сушки авто перед обработкой.',
-      'Состав KROWN T40 можно наносить по влажной поверхности, что позволяет сэкономить время на многочасовой сушке. При контакте с металлом средство вытесняет влагу из трещин и швов, образовывает водонепроницаемый активный слой на поверхности. А это значит, что KROWN T40 можно наносить в любую погоду, в дождь и снег без предварительной многочасовой сушки автомобиля.',
-      'Состав KROWN T40 невероятно текучий и способен «заползать» во все зафланцовки, поры и любые другие труднодоступные места практически без разбора автомобиля. При этом KROWN T40 наносится строго по технологии: разогревается перед нанесением до 50 градусов, наносится под давлением порядка 60 атм специализированными пистолетами с насадками разной длины и формы.',
-      'В отличие от мастично-битумных антикоров, которые запечатывают уже зачищенную от коррозии поверхность металла, но не борются с коррозией, химический состав KROWN пропитывает ржавчину (если таковая имеется) и вступает в химическую реакцию непосредственно с металлом, вытесняя из него влагу. Поэтому перед обработкой KROWN не нужно удалять пескоструем уже существующую коррозию.',
-    ],
-  },
-  {
-    question: 'Чем KROWN лучше других антикоров?',
-    paragraphs: [
-      'KROWN не просто механически защищает от влаги, но и вытесняет влагу из металла. В отличие от антикоррозийных покрытий — средств на основе воска или битума, — KROWN не трескается и не отслаивается. Другие средства не обладают текучестью и не попадают так глубоко в структуру металла, как KROWN. Очаги коррозии не просто запечатываются, как в случае с обычными средствами, а уменьшаются.',
-    ],
-  },
-  {
-    question: 'Зачем проходить антикоррозийную обработку каждый год?',
-    paragraphs: [
-      'Регулярная ежегодная обработка увеличивает количество ингибиторов в защитном слое, помогая эффективнее противодействовать коррозии. Учитывая суровые климатические условия нашего региона и агрессивные реагенты, которыми обрабатывают дороги, только ежегодная обработка гарантирует надежную защиту вашего автомобиля.',
-      'Автомобиль, ежегодно защищаемый антикоррозионным составом, можно продать дороже, потому что он будет в прекрасном состоянии, выглядеть привлекательнее в глазах покупателя и не даст поводов для торга.',
-    ],
-  },
-  {
-    question: 'Снимаете ли подкрылки с колесных арок перед обработкой?',
-    paragraphs: [
-      'Снимаем всё, что мешает качественной обработке, но в снятии подкрылок, как правило, нет необходимости, так как состав наносится под давлением разными по длине и диаметру насадками. Лишь в индивидуальном порядке, если подкрылки действительно мешают качественной обработке, мастером может быть принято решение об их частичном либо полном демонтаже.',
-    ],
-  },
-]
-
 export function Anticor() {
   const { openBooking } = useBooking()
-  const [openFaq, setOpenFaq] = useState<number | null>(0)
 
   return (
     <section id="anticor" className="relative py-20 sm:py-28">
@@ -168,57 +121,6 @@ export function Anticor() {
                 </p>
               </div>
             ))}
-          </div>
-        </div>
-
-        {/* FAQ */}
-        <div className="mt-16">
-          <Reveal>
-            <h3 className="font-display text-2xl font-bold sm:text-3xl">Вопрос — ответ</h3>
-          </Reveal>
-
-          <div className="mt-6 space-y-3">
-            {FAQ_ITEMS.map((faq, idx) => {
-              const isOpen = openFaq === idx
-              return (
-                <div
-                  key={faq.question}
-                  className="overflow-hidden rounded-2xl border border-border bg-card"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    aria-expanded={isOpen}
-                    className="flex w-full items-center justify-between gap-4 p-5 text-left transition-colors hover:bg-white/[0.02]"
-                  >
-                    <span className="font-display text-base font-semibold sm:text-lg">
-                      {faq.question}
-                    </span>
-                    <ChevronDown
-                      className={cn(
-                        'size-5 shrink-0 text-primary transition-transform duration-200',
-                        isOpen && 'rotate-180',
-                      )}
-                    />
-                  </button>
-
-                  {isOpen && (
-                    <div className="border-t border-border px-5 pb-5 pt-4 text-sm leading-relaxed text-muted-foreground space-y-3">
-                      {faq.paragraphs.map((p) => (
-                        <p key={p}>{p}</p>
-                      ))}
-                      {faq.bullets && (
-                        <ul className="list-disc space-y-2 pl-5">
-                          {faq.bullets.map((b) => (
-                            <li key={b}>{b}</li>
-                          ))}
-                        </ul>
-                      )}
-                    </div>
-                  )}
-                </div>
-              )
-            })}
           </div>
         </div>
 
