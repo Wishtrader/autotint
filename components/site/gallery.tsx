@@ -19,6 +19,31 @@ const images = [
     alt: 'Внедорожник с затонированными стёклами на закате',
     span: '',
   },
+  {
+    src: '/images/gallery-4.png',
+    alt: 'Тонировка заднего стекла автомобиля в боксе',
+    span: '',
+  },
+  {
+    src: '/images/gallery-5.png',
+    alt: 'Защита кузова и тонировка стёкол автомобиля',
+    span: '',
+  },
+  {
+    src: '/images/gallery-6.png',
+    alt: 'Формовка тонировочной плёнки на лобовом стекле',
+    span: '',
+  },
+  {
+    src: '/images/gallery-7.png',
+    alt: 'Тонировка задней полусферы автомобиля',
+    span: '',
+  },
+  {
+    src: '/images/gallery-8.png',
+    alt: 'Тонировка задней полусферы седана',
+    span: 'sm:col-span-2',
+  },
 ]
 
 export function Gallery() {
