@@ -13,7 +13,6 @@ const ADVANTAGES = [
   'Обработка по времени занимает до 3-х часов',
   'Перед нанесением состава не требуется подготовка поверхности',
   'Применяемый при антикоррозийной обработке состав является смазкой и диэлектриком',
-  'Состав не имеет цвета и запаха',
 ]
 
 interface TreatmentStep {
@@ -141,9 +140,9 @@ export function Anticor() {
           <Stagger className="mt-6 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
             {ADVANTAGES.map((item) => (
               <StaggerItem key={item}>
-                <div className="flex h-full items-start gap-3 rounded-2xl border border-border bg-card p-5">
-                  <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-primary" />
-                  <p className="text-sm leading-relaxed text-foreground/90">{item}</p>
+                <div className="flex h-full items-start gap-3.5 rounded-2xl border border-border bg-card p-6">
+                  <CheckCircle2 className="mt-1 size-5 shrink-0 text-primary sm:size-6" />
+                  <p className="text-base font-medium leading-relaxed text-foreground/95 sm:text-lg">{item}</p>
                 </div>
               </StaggerItem>
             ))}
