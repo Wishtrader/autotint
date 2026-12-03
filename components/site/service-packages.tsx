@@ -16,9 +16,9 @@ export function ServicePackages() {
           src="/images/packages-bg.png"
           alt=""
           aria-hidden="true"
-          className="size-full object-cover object-center opacity-25"
+          className="size-full object-cover object-center opacity-40"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-background via-background/70 to-background" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/95 via-background/45 to-background/95" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
