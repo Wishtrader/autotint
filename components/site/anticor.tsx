@@ -72,6 +72,17 @@ export function Anticor() {
           </p>
         </Reveal>
 
+        {/* Banner Image */}
+        <Reveal className="mt-10 sm:mt-12">
+          <div className="overflow-hidden rounded-3xl border border-border bg-card">
+            <img
+              src="/images/anticor.jpg"
+              alt="Антикоррозийная обработка кузова и днища автомобиля"
+              className="h-56 w-full object-cover sm:h-80 lg:h-[420px]"
+            />
+          </div>
+        </Reveal>
+
         {/* Advantages */}
         <div className="mt-14">
           <Reveal>
