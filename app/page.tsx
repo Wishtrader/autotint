@@ -5,6 +5,7 @@ import { Nav } from '@/components/site/nav'
 import { Hero } from '@/components/site/hero'
 import { Services } from '@/components/site/services'
 import { ServicePackages } from '@/components/site/service-packages'
+import { Anticor } from '@/components/site/anticor'
 import { Benefits } from '@/components/site/benefits'
 import { Process } from '@/components/site/process'
 import { Gallery } from '@/components/site/gallery'
@@ -27,6 +28,7 @@ export default function Page() {
         <Hero />
         <Services />
         <ServicePackages />
+        <Anticor />
         <Benefits />
         <Process />
         <Gallery />
