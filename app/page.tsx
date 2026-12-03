@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic'
 import { Nav } from '@/components/site/nav'
 import { Hero } from '@/components/site/hero'
 import { Services } from '@/components/site/services'
+import { ServicePackages } from '@/components/site/service-packages'
 import { Benefits } from '@/components/site/benefits'
 import { Process } from '@/components/site/process'
 import { Gallery } from '@/components/site/gallery'
@@ -25,6 +26,7 @@ export default function Page() {
       <main>
         <Hero />
         <Services />
+        <ServicePackages />
         <Benefits />
         <Process />
         <Gallery />
