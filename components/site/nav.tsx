@@ -5,7 +5,8 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useBooking } from './booking-context'
 
 import { Phone, Menu, X } from 'lucide-react'
-import { company } from '@/lib/site-config'
+import { company, footerSocials } from '@/lib/site-config'
+import { socialIconMap } from './social-icons'
 
 const links = [
   { label: 'Услуги', href: '#services' },
@@ -62,29 +63,47 @@ export function Nav() {
           />
         </a>
 
-        <div className="hidden items-center gap-8 lg:flex">
+        <div className="hidden items-center gap-3.5 lg:flex xl:gap-6">
           {links.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              className="whitespace-nowrap text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground xl:text-sm"
             >
               {l.label}
             </a>
           ))}
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-2.5">
+            {footerSocials.map((s) => {
+              const Icon = socialIconMap[s.label]
+              return (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.label}
+                  style={{ ['--brand' as string]: s.color }}
+                  className="p-1 text-muted-foreground transition-all hover:scale-110 hover:text-[var(--brand)]"
+                >
+                  <Icon className="size-4" />
+                </a>
+              )
+            })}
+          </div>
           <a
             href={company.phoneHref}
-            className="hidden items-center gap-2 text-sm font-semibold text-foreground transition-colors hover:text-primary sm:flex"
+            className="hidden items-center gap-2 whitespace-nowrap text-sm font-semibold text-foreground transition-colors hover:text-primary sm:flex"
           >
             <Phone className="size-4 text-primary" />
             {company.phone}
           </a>
           <button
             onClick={openBooking}
-            className="hidden rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-transform hover:scale-105 md:inline-block"
+            className="hidden whitespace-nowrap rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-transform hover:scale-105 md:inline-block xl:px-5 xl:py-2.5"
           >
             Записаться
           </button>
